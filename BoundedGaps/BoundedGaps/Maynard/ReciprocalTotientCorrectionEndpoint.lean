@@ -294,7 +294,7 @@ private theorem correction_tail_one_add_log_le (W Q : ℕ) :
             simp [hc0]
           · have hdQ : Q ≤ (d : ℕ) := by
               have hnot := d.property
-              simp only [Sc, S, Set.mem_compl_iff, Set.mem_setOf_eq,
+              simp only [Sc, S, Set.mem_compl_iff, Set.mem_ofPred_eq,
                 Finset.mem_Ioc, not_and] at hnot
               omega
             have hlog : Real.log Q ≤ Real.log (d : ℕ) := by

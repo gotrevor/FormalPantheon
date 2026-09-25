@@ -80,7 +80,7 @@ theorem maynardSimplex_one_monomial_integral (a b : ℕ) :
   have he := volume_preserving_piUnique (fun _ : Fin 1 => ℝ)
   have hmem (t : Fin 1 → ℝ) :
       t ∈ maynardSimplex 1 ↔ e t ∈ Set.Icc (0 : ℝ) 1 := by
-    simp only [maynardSimplex, maynardCube, maynardCubeOf, Set.mem_setOf_eq,
+    simp only [maynardSimplex, maynardCube, maynardCubeOf, Set.mem_ofPred_eq,
       Fin.sum_univ_succ]
     constructor
     · intro ht
@@ -287,7 +287,7 @@ theorem simplexRadius_piFinSuccAbove_symm_mem {n : ℕ} (r x : ℝ)
         maynardSimplexRadius (n + 1) r ↔
       0 ≤ x ∧ t ∈ maynardSimplexRadius n (r - x) := by
   unfold maynardSimplexRadius
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   simp [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
     Fin.forall_fin_succ, Fin.sum_univ_succ]
   constructor
@@ -311,7 +311,7 @@ theorem radiusMonomial_piFinSuccAbove_symm {n : ℕ} (a : Fin (n + 1) → ℕ)
 theorem simplexRadius_eq_empty_of_neg (k : ℕ) {r : ℝ} (hr : r < 0) :
     maynardSimplexRadius k r = ∅ := by
   ext t
-  simp only [maynardSimplexRadius, Set.mem_setOf_eq, Set.mem_empty_iff_false,
+  simp only [maynardSimplexRadius, Set.mem_ofPred_eq, Set.mem_empty_iff_false,
     iff_false]
   intro ht
   have hsum : 0 ≤ ∑ i, t i := Finset.sum_nonneg fun i hi => ht.1 i
@@ -454,7 +454,7 @@ theorem radius_monomial_integral_formula (k : ℕ) (a : Fin k → ℕ) (b : ℕ)
     simp only [Fin.prod_univ_succ, Fin.sum_univ_succ]
     field_simp
     push_cast
-    ring
+    ring_nf
 
 theorem maynardSimplex_monomial_integral (k : ℕ) (a : Fin k → ℕ) (b : ℕ) :
     (∫ t in maynardSimplex k,

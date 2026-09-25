@@ -17,7 +17,7 @@ open scoped BigOperators PowerSeries
 
 namespace Weil
 
-variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+variable {K : Type*} [Field K] [Fintype K]
 
 /-- Through the cutoff `N`, the bounded Euler product has exactly the
 coefficients of the fixed Artin coefficient polynomial. -/

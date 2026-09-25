@@ -56,7 +56,7 @@ theorem divisor_LFunction_apply_eq_analyticOrderNatAt
   rw [MeromorphicOn.AnalyticOnNhd.divisor_apply
     ((analyticOnNhd_LFunction_of_nontrivial hχ).mono (Set.subset_univ U)) hsU]
   have hfinite := analyticOrderAt_LFunction_ne_top hχ s
-  rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_coe,
+  rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_natCast,
     WithTop.untop₀_coe]
 
 /-- On a set containing `s`, divisor support is exactly ordinary vanishing. -/
@@ -71,7 +71,7 @@ theorem mem_support_divisor_LFunction_iff
   have htop := analyticOrderAt_LFunction_ne_top hχ s
   lift analyticOrderAt (DirichletCharacter.LFunction χ) s to ℕ using htop
     with n hn
-  simp only [ENat.map_coe, WithTop.untop₀_coe]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
   constructor
   · intro hnInt
     have hnNat : n ≠ 0 := by exact_mod_cast hnInt

@@ -67,7 +67,7 @@ theorem dirichletExplicitFormulaCandidateSingularities_finite
     rw [Function.mem_support,
       MeromorphicOn.AnalyticOnNhd.divisor_apply hA hsU]
     lift analyticOrderAt f s to ℕ using htop with n hn
-    simp only [ENat.map_coe, WithTop.untop₀_coe]
+    simp only [ENat.map_natCast, WithTop.untop₀_coe]
     exact_mod_cast horder
   rw [dirichletExplicitFormulaCandidateSingularities]
   by_cases hchi : chi = 1

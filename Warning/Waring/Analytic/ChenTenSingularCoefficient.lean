@@ -120,7 +120,7 @@ theorem norm_chenTenSingularCoefficient_le
           norm_div, Complex.norm_natCast, norm_stdAddChar, mul_one]
         exact pow_le_pow_left₀ (by positivity)
           (div_le_div_of_nonneg_right (hB a ha) hq.le) 15
-      · simp [ha]
+      · simp only [if_neg ha, norm_zero]
         positivity
     _ = q * (B / q) ^ 15 := by simp
 

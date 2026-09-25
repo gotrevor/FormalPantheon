@@ -85,7 +85,6 @@ theorem norm_chenTenSingularSeries_sub_partial_le (n Q : Nat) :
           rw [show (-2 : Real) = -(2 : Nat) by norm_num,
             Real.rpow_neg_natCast]
           norm_num
-          rfl
         calc
           ‖f (k + Q + 1)‖ <=
               (40 : Real) ^ 15 *

@@ -35,23 +35,23 @@ noncomputable def finiteEulerLogDerivative
 private theorem X_mul_derivativeFun_prod_localEuler
     {I : Type*} [Fintype I] (e : I → Nat) (he : ∀ i, e i ≠ 0)
     (z : I → R) :
-    PowerSeries.X * PowerSeries.derivativeFun
+    PowerSeries.X * (PowerSeries.derivative R)
         (∏ i : I, localEuler (e i) (z i)) =
       (∏ i : I, localEuler (e i) (z i)) *
         (∑ i : I, PowerSeries.C (e i : R) *
           (localEuler (e i) (z i) - 1)) := by
   classical
   let s : Finset I := Finset.univ
-  change PowerSeries.X * PowerSeries.derivativeFun
+  change PowerSeries.X * (PowerSeries.derivative R)
       (∏ i ∈ s, localEuler (e i) (z i)) =
     (∏ i ∈ s, localEuler (e i) (z i)) *
       (∑ i ∈ s, PowerSeries.C (e i : R) *
         (localEuler (e i) (z i) - 1))
   induction s using Finset.induction_on with
-  | empty => simp [PowerSeries.derivativeFun_one]
+  | empty => simp
   | @insert a s ha ih =>
       rw [Finset.prod_insert ha, Finset.sum_insert ha,
-        PowerSeries.derivativeFun_mul]
+        Derivation.leibniz]
       simp only [smul_eq_mul]
       have hlocal := X_mul_derivativeFun_localEuler (z a) (he a)
       linear_combination
@@ -63,7 +63,7 @@ derivative identity `X L' = L B`. -/
 theorem X_mul_derivativeFun_finiteEulerProduct
     (w : MonicIrreducibleLE K N → R) :
     PowerSeries.X *
-        PowerSeries.derivativeFun (finiteEulerProduct w) =
+        (PowerSeries.derivative R) (finiteEulerProduct w) =
       finiteEulerProduct w * finiteEulerLogDerivative w := by
   rw [finiteEulerProduct, finiteEulerLogDerivative]
   exact X_mul_derivativeFun_prod_localEuler

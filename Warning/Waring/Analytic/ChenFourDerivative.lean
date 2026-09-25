@@ -72,7 +72,7 @@ theorem fifthPolynomialDerivative_ne_zero {p : Nat} (hpPrime : p.Prime)
     (hp : 11 ≤ p) (a₀ a₁ a₂ a₃ a₄ : ZMod p)
     (hcoeff : a₀ ≠ 0 ∨ a₁ ≠ 0 ∨ a₂ ≠ 0 ∨ a₃ ≠ 0 ∨ a₄ ≠ 0) :
     fifthPolynomialDerivative a₀ a₁ a₂ a₃ a₄ ≠ 0 := by
-  letI : Fact p.Prime := ⟨hpPrime⟩
+  let : Fact p.Prime := ⟨hpPrime⟩
   have hcast (n : Nat) (hnPos : 0 < n) (hn : n < p) :
       (n : ZMod p) ≠ 0 := by
     rw [Ne, ZMod.natCast_eq_zero_iff]

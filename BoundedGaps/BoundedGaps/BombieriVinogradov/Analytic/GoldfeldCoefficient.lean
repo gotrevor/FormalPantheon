@@ -78,7 +78,8 @@ theorem goldfeldCoefficient_one
     (chi1 : DirichletCharacter ℂ q1)
     (chi : DirichletCharacter ℂ q) :
     goldfeldCoefficient chi1 chi 1 = 1 := by
-  simp [goldfeldCoefficient, toArithmeticFunction]
+  simp only [goldfeldCoefficient, ArithmeticFunction.mul_apply_one]
+  simp [toArithmeticFunction]
 
 private theorem characterAF_prime_pow
     {q p k : ℕ} (chi : DirichletCharacter ℂ q) (hp : p.Prime) :

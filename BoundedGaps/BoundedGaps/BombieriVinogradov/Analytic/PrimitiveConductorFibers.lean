@@ -35,7 +35,7 @@ most the total number `phi(q)` of characters. -/
 theorem card_primitiveCharacters_le_totient
     {q : ℕ} (hq : 0 < q) :
     Fintype.card (primitiveCharacters q) ≤ q.totient := by
-  letI : NeZero q := ⟨hq.ne'⟩
+  let : NeZero q := ⟨hq.ne'⟩
   calc
     Fintype.card (primitiveCharacters q) ≤
         Fintype.card (DirichletCharacter ℂ q) :=
@@ -74,7 +74,7 @@ theorem sum_characters_of_conductor_eq_sum_primitive
     (∑ χ : charactersOfConductor q d, F χ.1) =
       ∑ ψ : primitiveCharacters d,
         F (DirichletCharacter.changeLevel hd ψ.1) := by
-  letI : NeZero q := ⟨by omega⟩
+  let : NeZero q := ⟨by omega⟩
   apply Fintype.sum_equiv (primitiveCharactersEquivConductorFiber hq hd).symm
       (fun χ : charactersOfConductor q d ↦ F χ.1)
       (fun ψ : primitiveCharacters d ↦
@@ -150,7 +150,7 @@ theorem totient_eq_sum_primitive_cards
     {q : ℕ} (hq : 0 < q) :
     q.totient =
       ∑ d : q.divisors, Fintype.card (primitiveCharacters d.1) := by
-  letI : NeZero q := ⟨by omega⟩
+  let : NeZero q := ⟨by omega⟩
   calc
     q.totient = Nat.card (DirichletCharacter ℂ q) :=
       (DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ q).symm

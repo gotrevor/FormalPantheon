@@ -171,7 +171,7 @@ theorem diophantineMinWeight_gcd_reduce (c q P : Nat) [NeZero q] (m : Int) :
   let Q := reducedGridDenominator c q
   let C := reducedGridCoefficient c q
   have hd : 0 < d := rationalGridGcd_pos c q
-  letI : NeZero d := ⟨hd.ne'⟩
+  let : NeZero d := ⟨hd.ne'⟩
   have hq : d * Q = q := rationalGridGcd_mul_reducedGridDenominator c q
   have hc : d * C = c := rationalGridGcd_mul_reducedGridCoefficient c q
   have hscale := diophantineMinWeight_scaled_modulus d Q P ((C : Int) * m)

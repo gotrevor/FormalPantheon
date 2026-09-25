@@ -21,7 +21,7 @@ private theorem sum_units_invCharacter_mul_stdAddChar_eq_sum_zmod
       χ⁻¹ (u : ZMod q) * ZMod.stdAddChar ((u : ZMod q) * n)) =
       ∑ a : ZMod q, χ⁻¹ a * ZMod.stdAddChar (a * n) := by
   classical
-  letI : Fintype (IsUnit.submonoid (ZMod q)) := Fintype.ofFinite _
+  let : Fintype (IsUnit.submonoid (ZMod q)) := Fintype.ofFinite _
   calc
     (∑ u : (ZMod q)ˣ,
         χ⁻¹ (u : ZMod q) * ZMod.stdAddChar ((u : ZMod q) * n)) =

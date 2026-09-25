@@ -233,7 +233,7 @@ private theorem mangoldtHarmonicSum_eq_prime_add_nonprime (n : ℕ) :
 private theorem summable_nonprimeMangoldtTerm :
     Summable fun n : ℕ =>
       (if n.Prime then 0 else ArithmeticFunction.vonMangoldt n) / (n : ℝ) := by
-  letI : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
+  let : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
   have hcast : ∀ n : ℕ, (n : ZMod 1) = 0 :=
     fun n => Subsingleton.elim _ _
   simpa [ArithmeticFunction.vonMangoldt.residueClass, hcast] using

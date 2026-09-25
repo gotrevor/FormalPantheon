@@ -39,8 +39,8 @@ over a prime field. -/
 theorem primitiveFiveCoefficients_iff_modPrime {p : Nat} (hp : p.Prime)
     (a : FiveCoefficients p) :
     PrimitiveFiveCoefficients a ↔ PrimitiveFiveCoefficientsModPrime a := by
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : Fact p.Prime := ⟨hp⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   constructor
   · rintro ⟨u, hu⟩
     by_contra ha
@@ -228,8 +228,8 @@ theorem norm_fivePolynomialCompleteSum_le_fivePolynomialFactor
     · intro m n hmOne hnOne hcoprime hmInd hnInd hmn b hb
       have hm : m ≠ 0 := by omega
       have hn : n ≠ 0 := by omega
-      letI : NeZero m := ⟨hm⟩
-      letI : NeZero n := ⟨hn⟩
+      let : NeZero m := ⟨hm⟩
+      let : NeZero n := ⟨hn⟩
       have hprimitive :=
         primitiveFiveCoefficients_normalizedCrt hcoprime hb
       have hLeft := hmInd hm (normalizedCrtFiveLeft hcoprime b) hprimitive.1

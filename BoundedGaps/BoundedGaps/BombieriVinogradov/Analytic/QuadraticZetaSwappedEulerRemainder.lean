@@ -197,7 +197,7 @@ private lemma measurable_quadraticEulerCutoff (X : ℕ) :
     Measurable (quadraticEulerCutoff X) := by
   unfold quadraticEulerCutoff
   have hzero : MeasurableSet ({(0 : ℝ)} : Set ℝ) := measurableSet_singleton (0 : ℝ)
-  apply Measurable.ite (by simpa only [Set.setOf_eq_eq_singleton] using hzero)
+  apply Measurable.ite (by simpa only [Set.ofPred_eq_eq_singleton] using hzero)
     measurable_const
   have hdiv : Measurable (fun t : ℝ ↦ (X : ℝ) / t) :=
     measurable_const.div measurable_id

@@ -139,6 +139,7 @@ theorem normalizedFactors_monicFactorProduct
       exact P.monic.normalize_eq_self
     _ = s := Multiset.map_id s
 
+omit [DecidableEq K] in
 /-- The represented product map is injective. -/
 theorem monicFactorProduct_injective :
     Function.Injective

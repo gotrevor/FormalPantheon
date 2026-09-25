@@ -195,8 +195,8 @@ theorem cast_primeVariableProgressionCount
     (primeVariableProgressionCount A B q r : ℝ) =
       (primeCountUpTo (B - 1) q r : ℝ) -
         (primeCountUpTo (A - 1) q r : ℝ) := by
+  classical
   unfold primeVariableProgressionCount primeCountUpTo
-  simp only [Nat.ModEq]
   rw [Finset.natCast_card_filter, Finset.natCast_card_filter,
     Finset.natCast_card_filter]
   have hB : 0 < B := lt_of_lt_of_le hA hAB
@@ -204,7 +204,9 @@ theorem cast_primeVariableProgressionCount
     Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hA.ne')
   have hBeq : B - 1 + 1 = B :=
     Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hB.ne')
-  simpa [hAeq, hBeq] using Finset.sum_Ico_eq_sub
+  change (∑ n ∈ Finset.Ico A B,
+      if n.Prime ∧ n % q = r % q then (1 : ℝ) else 0) = _
+  simpa only [hAeq, hBeq] using Finset.sum_Ico_eq_sub
     (f := fun n : ℕ => if n.Prime ∧ n % q = r % q then (1 : ℝ) else 0) hAB
 
 theorem primeVariableProgressionCount_intervalDiscrepancy_le_global_sum

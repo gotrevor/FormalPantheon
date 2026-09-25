@@ -39,7 +39,7 @@ theorem monicFormalRootWeightSum_zero
     monicFormalRootWeightSum character b 0 = 1 := by
   let oneMonic : {F : K[X] // F.Monic ∧ F.natDegree = 0} :=
     ⟨1, monic_one, natDegree_one⟩
-  letI : Unique {F : K[X] // F.Monic ∧ F.natDegree = 0} :=
+  let : Unique {F : K[X] // F.Monic ∧ F.natDegree = 0} :=
     { default := oneMonic
       uniq := by
         intro F

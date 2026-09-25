@@ -87,7 +87,7 @@ theorem eventually_engelsmaSimplexOuterGridShellUnion_disjoint_preSieved
     by_contra hcard
     have hzero : Fintype.card H = 0 := Nat.eq_zero_of_not_pos hcard
     have hEmpty : IsEmpty H := Fintype.card_eq_zero_iff.mp hzero
-    letI := hEmpty
+    let := hEmpty
     have houter := (Finset.mem_filter.mp hj).2
     simp at houter
     linarith
@@ -238,7 +238,7 @@ theorem eventually_engelsmaSimplexOuterGridShellUnion_disjoint_preSieved
       simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       rw [hmul]
       linarith
-    letI : Nonempty H := Fintype.card_pos_iff.mp (hcard j hj)
+    let : Nonempty H := Fintype.card_pos_iff.mp (hcard j hj)
     apply lt_trans hmargin
     apply Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
     intro h hh

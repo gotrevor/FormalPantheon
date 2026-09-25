@@ -110,8 +110,9 @@ private theorem coprimeHarmonicAF_multiplicative (W : ℕ) :
 theorem coprimeHarmonicAF_apply (W n : ℕ) :
     coprimeHarmonicAF W n =
       if n = 0 then 0 else if Nat.Coprime n W then (1 : ℝ) / n else 0 := by
-  unfold coprimeHarmonicAF coprimeIndicatorAF
-  simp only [ArithmeticFunction.pmul_apply, realInvIdAF_apply]
+  unfold coprimeHarmonicAF
+  rw [ArithmeticFunction.pmul_apply, realInvIdAF_apply,
+    coprimeIndicatorAF_apply]
   by_cases hn : n = 0 <;> by_cases hc : Nat.Coprime n W <;> simp [hn, hc]
 
 noncomputable def coprimeMobiusInvAF (W : ℕ) :

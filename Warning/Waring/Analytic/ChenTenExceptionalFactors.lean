@@ -42,7 +42,7 @@ theorem norm_chenTenPrimeLocalFactor_sub_one_le_of_factor_le
     (hfactor : chenTwoPrimeFactor p <= C) (N : Nat) :
     ‖chenTenPrimeLocalFactor p N - 1‖ <=
       C ^ 15 / ((p : Real) ^ 2 - 1) := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   rw [chenTenPrimeLocalFactor_sub_one_eq_tsum_primePower_succ hp N]
   have hgeom := (hasSum_prime_inv_sq_pow_succ hp).mul_left (C ^ 15)
   have hbound :

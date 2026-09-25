@@ -61,8 +61,12 @@ theorem tendsto_engelsmaS2CoordinateFiberShortSquareDiagonal_div_squareScale_zer
   have hLpos' : 0 < L := by simpa [L, R] using hLpos
   have hSL : S * L ≠ 0 := (mul_pos hS hLpos').ne'
   have hk : Fintype.card (engelsmaOffFaceFinset m) = 104 := by
-    simp [engelsmaOffFaceFinset, Finset.card_erase_of_mem m.property,
-      BoundedGaps.engelsmaTuple_card]
+    calc
+      Fintype.card (engelsmaOffFaceFinset m) = (engelsmaOffFaceFinset m).card :=
+        Fintype.card_coe _
+      _ = 104 := by
+        rw [engelsmaOffFaceFinset, Finset.card_erase_of_mem m.property,
+          BoundedGaps.engelsmaTuple_card]
   rw [hk]
   field_simp [hSL]
 

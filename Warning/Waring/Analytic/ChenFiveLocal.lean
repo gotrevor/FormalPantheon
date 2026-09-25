@@ -58,7 +58,7 @@ theorem primitiveFiveCoefficients_representatives_mod_prime
     ((a 0).val : ZMod p) ≠ 0 ∨ ((a 1).val : ZMod p) ≠ 0 ∨
       ((a 2).val : ZMod p) ≠ 0 ∨ ((a 3).val : ZMod p) ≠ 0 ∨
       ((a 4).val : ZMod p) ≠ 0 := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   rcases exists_primePowerFiveReduction_ne_zero p alpha hp hAlpha a ha with
     ⟨i, hi⟩
   simp only [primePowerFiveReduction, ZMod.castHom_apply,
@@ -86,9 +86,9 @@ theorem norm_fivePolynomialCompleteSum_primePower_le_of_chenFour
     ‖@fivePolynomialCompleteSum (p ^ alpha)
         ⟨pow_ne_zero alpha hp.ne_zero⟩ a‖ ≤
       K * (((p ^ alpha : Nat) : Real) ^ (4 / 5 : Real)) := by
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : NeZero p := ⟨hp.ne_zero⟩
-  letI : NeZero (p ^ alpha) := ⟨pow_ne_zero alpha hp.ne_zero⟩
+  let : Fact p.Prime := ⟨hp⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero (p ^ alpha) := ⟨pow_ne_zero alpha hp.ne_zero⟩
   rw [fivePolynomialCompleteSum_eq_integerRepresentatives]
   apply chenFour_primePower_rpow_bound_of_primeField
     p alpha hpLarge K hK hprime hAlpha

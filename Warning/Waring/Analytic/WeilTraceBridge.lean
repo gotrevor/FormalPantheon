@@ -30,8 +30,8 @@ theorem formalRootPhase_minpoly_eq_trace_adjoin
           (IntermediateField.AdjoinSimple.gen K x)) := by
   classical
   let E := AlgebraicClosure L
-  letI : FiniteDimensional K K⟮x⟯ := IntermediateField.adjoin.finiteDimensional hx
-  letI : Algebra.IsSeparable K K⟮x⟯ :=
+  let : FiniteDimensional K K⟮x⟯ := IntermediateField.adjoin.finiteDimensional hx
+  let : Algebra.IsSeparable K K⟮x⟯ :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable K L).2 hsep
   apply (algebraMap K E).injective
   rw [formalRootPhase_eq_sum_roots_map (algebraMap K E) b

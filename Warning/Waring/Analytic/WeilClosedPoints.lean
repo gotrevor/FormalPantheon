@@ -71,10 +71,11 @@ private theorem conjugacyClassClosedPoint_injective :
   apply ConjRootClass.minpoly_injective
   exact congrArg (fun P : ExtensionClosedPoint K n ↦ P.poly) h
 
-private theorem exists_minpoly_eq_closedPoint
+omit [Fintype K] in
+private theorem exists_minpoly_eq_closedPoint [Finite K]
     (P : ExtensionClosedPoint K n) :
     ∃ x : FiniteField.Extension K p n, minpoly K x = P.poly := by
-  letI : Fact (Irreducible P.poly) := ⟨P.irreducible⟩
+  let : Fact (Irreducible P.poly) := ⟨P.irreducible⟩
   have hfinrank : Module.finrank K (AdjoinRoot P.poly) = P.poly.natDegree := by
     rw [(AdjoinRoot.powerBasis P.irreducible.ne_zero).finrank,
       AdjoinRoot.powerBasis_dim]

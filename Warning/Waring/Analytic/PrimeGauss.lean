@@ -12,7 +12,7 @@ Lemma 2 [CHEN1964-EN, pp. 1547-1548; CHEN1964-ZH, pp. 715-716].
 
 namespace Waring.Analytic
 
-open AddChar MulChar
+open _root_.Waring.Analytic.AddChar MulChar
 open scoped BigOperators
 
 /-- If five is coprime to the order of the unit group, fifth powering
@@ -20,7 +20,7 @@ permutes the whole prime field. -/
 theorem fifthPower_bijective_zmod {p : Nat} (hp : p.Prime)
     (hFifth : (p - 1).Coprime 5) :
     Function.Bijective (fun x : ZMod p => x ^ 5) := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hcard : Nat.card (ZMod p)ˣ = p - 1 := by
     rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
       Nat.totient_prime hp]
@@ -59,7 +59,7 @@ theorem completePowerSum_fifth_prime_eq_zero {p a : Nat} [NeZero p]
     (hp : p.Prime) (hFifth : (p - 1).Coprime 5)
     (ha : a.Coprime p) :
     completePowerSum 5 ((a : Nat) : ZMod p) = 0 := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hbij := fifthPower_bijective_zmod hp hFifth
   rw [completePowerSum, powerSum]
   calc
@@ -92,18 +92,19 @@ theorem norm_gaussSum_eq_sqrt_card {F : Type*} [Field F] [Fintype F]
 
 /-- A fifth-power additive-character sum over a finite field is a sum of four
 nontrivial Gauss sums when five divides the unit-group order. -/
-theorem fifthPower_sum_bound {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+theorem fifthPower_sum_bound {F : Type*} [Field F] [Fintype F]
     (hFive : 5 ∣ Fintype.card F - 1)
     {psi : AddChar F Complex} (hpsi : psi.IsPrimitive) :
     ‖∑ x : F, psi (x ^ 5)‖ ≤
       4 * Real.sqrt (Fintype.card F) := by
+  classical
   let fifthHom : Fˣ →* Fˣ := powMonoidHom 5
   let H : Subgroup Fˣ := fifthHom.range
   let X : Subgroup (MulChar F Complex) :=
     (MulChar.subgroupOrderIsoSubgroupMulChar F Complex H).ofDual
-  letI : Fintype H := Fintype.ofFinite H
-  letI : Fintype X := Fintype.ofFinite X
-  letI : DecidableEq X := Classical.decEq X
+  let : Fintype H := Fintype.ofFinite H
+  let : Fintype X := Fintype.ofFinite X
+  let : DecidableEq X := Classical.decEq X
   have hcardUnits : Nat.card Fˣ = Fintype.card F - 1 := by
     rw [Nat.card_eq_fintype_card, Fintype.card_units]
   have hcardX : Fintype.card X = 5 := by
@@ -303,7 +304,7 @@ theorem completePowerSum_fifth_prime_le_four_sqrt {p a : Nat} [NeZero p]
     (hp : p.Prime) (hFive : 5 ∣ p - 1) (ha : a.Coprime p) :
     ‖completePowerSum 5 ((a : Nat) : ZMod p)‖ ≤
       4 * Real.sqrt p := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   let psi : AddChar (ZMod p) Complex :=
     ZMod.stdAddChar.mulShift ((a : Nat) : ZMod p)
   have haZero : ((a : Nat) : ZMod p) ≠ 0 := by

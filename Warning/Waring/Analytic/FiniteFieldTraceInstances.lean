@@ -55,7 +55,7 @@ theorem baseTrace_eq_primeTrace
   have hbase :
       baseAlgebraMap (p := p) (n := n) (baseTrace (p := p) (n := n) x) =
         ∑ i ∈ Finset.range n, x ^ p ^ i := by
-    letI : Algebra (ZMod p) (FiniteField.Extension (ZMod p) p n) :=
+    let : Algebra (ZMod p) (FiniteField.Extension (ZMod p) p n) :=
       FiniteField.instAlgebraExtension (ZMod p) p n
     dsimp [baseAlgebraMap, baseTrace]
     rw [FiniteField.algebraMap_trace_eq_sum_pow,
@@ -63,7 +63,7 @@ theorem baseTrace_eq_primeTrace
   have hprime :
       primeAlgebraMap (p := p) (n := n) (primeTrace (p := p) (n := n) x) =
         ∑ i ∈ Finset.range n, x ^ p ^ i := by
-    letI : Algebra (ZMod p) (FiniteField.Extension (ZMod p) p n) :=
+    let : Algebra (ZMod p) (FiniteField.Extension (ZMod p) p n) :=
       FiniteField.instAlgebraZModExtension (ZMod p) p n
     dsimp [primeAlgebraMap, primeTrace]
     rw [FiniteField.algebraMap_trace_eq_sum_pow,

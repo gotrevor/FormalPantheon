@@ -67,7 +67,7 @@ theorem goldfeldPrimitiveRealCharacter_distinct_iff_ne
         | mk q' hq' chi' hprimitive' hchi' hsquare' =>
           dsimp at hmodulus
           subst q'
-          letI : NeZero q :=
+          let : NeZero q :=
             ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt hq)⟩
           rw [goldfeldCharactersDistinct_same_level_iff]
           intro hcharacters

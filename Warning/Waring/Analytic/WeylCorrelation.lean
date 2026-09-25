@@ -41,6 +41,7 @@ theorem sum_mul_conj_sum_eq_diagonal_add_strictUpper
       simp_rw [← Finset.mul_sum]
       simp only [← star_sum]
       simp only [star_mul, star_star]
+      simp only [starRingEnd_apply] at ih
       linear_combination ih
 
 /-- If every entry has norm one, the norm square is bounded by the diagonal

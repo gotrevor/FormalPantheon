@@ -35,7 +35,6 @@ theorem norm_chenTenSingularCoefficientNat_le
   by_cases hq : q = 0
   · subst q
     simp [chenTenSingularCoefficientNat]
-    positivity
   · simp only [chenTenSingularCoefficientNat, dif_neg hq]
     exact @norm_chenTenSingularCoefficient_le_chenTwo q ⟨hq⟩ n
 

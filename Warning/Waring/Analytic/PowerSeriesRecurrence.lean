@@ -18,7 +18,7 @@ variable {R : Type*} [CommSemiring R]
 /-- Taking the coefficient of degree `n` in `X * L' = L * B` gives the
 Cauchy-product recurrence, written over the natural-number antidiagonal. -/
 theorem coeff_mul_nat_eq_sum_antidiagonal_of_X_mul_derivativeFun_eq_mul
-    {L B : R⟦X⟧} (h : X * L.derivativeFun = L * B) (n : Nat) :
+    {L B : R⟦X⟧} (h : X * (derivative R L) = L * B) (n : Nat) :
     coeff n L * (n : R) =
       ∑ p ∈ Finset.antidiagonal n, coeff p.1 L * coeff p.2 B := by
   cases n with
@@ -28,7 +28,7 @@ theorem coeff_mul_nat_eq_sum_antidiagonal_of_X_mul_derivativeFun_eq_mul
       simpa only [Nat.cast_zero, mul_zero] using hn
   | succ n =>
       have hn := congrArg (coeff (n + 1)) h
-      rw [coeff_succ_X_mul, coeff_derivativeFun, coeff_mul] at hn
+      rw [coeff_succ_X_mul, coeff_derivative, coeff_mul] at hn
       simpa only [Nat.cast_add, Nat.cast_one] using hn
 
 /-- Range-indexed coefficient recurrence obtained from `X * L' = L * B`.
@@ -36,7 +36,7 @@ The index is chosen to be the degree of the coefficient of `B`, as in the
 usual Euler-product recurrence
 `n L_n = \sum_{i=0}^n L_{n-i} B_i`. -/
 theorem nat_mul_coeff_eq_sum_range_of_X_mul_derivativeFun_eq_mul
-    {L B : R⟦X⟧} (h : X * L.derivativeFun = L * B) (n : Nat) :
+    {L B : R⟦X⟧} (h : X * (derivative R L) = L * B) (n : Nat) :
     (n : R) * coeff n L =
       ∑ i ∈ Finset.range (n + 1), coeff (n - i) L * coeff i B := by
   rw [mul_comm]
@@ -49,7 +49,7 @@ theorem nat_mul_coeff_eq_sum_range_of_X_mul_derivativeFun_eq_mul
 `X * L' = L * B` only involves the positive-degree coefficients of `B`:
 `n L_n = \sum_{i=1}^n L_{n-i} B_i`. -/
 theorem nat_mul_coeff_eq_sum_positive_of_X_mul_derivativeFun_eq_mul
-    {L B : R⟦X⟧} (h : X * L.derivativeFun = L * B)
+    {L B : R⟦X⟧} (h : X * (derivative R L) = L * B)
     (hB : constantCoeff B = 0) (n : Nat) :
     (n : R) * coeff n L =
       ∑ i ∈ Finset.range n, coeff (n - (i + 1)) L * coeff (i + 1) B := by
@@ -62,8 +62,8 @@ the coefficients through degree `N` of a series with constant coefficient
 one.  This comparison avoids division by coefficient indices. -/
 theorem coeff_logDerivative_eq_of_coeff_eq_up_to
     [IsLeftCancelAdd R] {L A B C : R⟦X⟧} {N : Nat}
-    (hLB : X * L.derivativeFun = L * B)
-    (hAC : X * A.derivativeFun = A * C)
+    (hLB : X * (derivative R L) = L * B)
+    (hAC : X * (derivative R A) = A * C)
     (hB0 : constantCoeff B = 0) (hC0 : constantCoeff C = 0)
     (hL0 : coeff 0 L = 1)
     (hcoeff : ∀ j, j ≤ N → coeff j L = coeff j A)

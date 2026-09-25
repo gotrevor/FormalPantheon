@@ -103,7 +103,7 @@ theorem norm_chenTenPrimeLocalFactor_sub_one_le_generic
     (N : Nat) :
     ‖chenTenPrimeLocalFactor p N - 1‖ <=
       1 / ((p : Real) ^ 2 - 1) := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   rw [chenTenPrimeLocalFactor_sub_one_eq_tsum_primePower_succ hp N]
   apply tsum_of_norm_bounded (hasSum_prime_inv_sq_pow_succ hp)
   intro k

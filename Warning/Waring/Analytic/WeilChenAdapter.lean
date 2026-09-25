@@ -123,8 +123,8 @@ theorem chenFourPrimeFieldSquareRootBound_of_five_lt
 /-- The large-prime hypothesis consumed by Chen's Lemma 5 is unconditional. -/
 theorem chenFiveLargePrimeFieldBound : ChenFiveLargePrimeFieldBound := by
   intro p hp hpLarge
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : Fact p.Prime := ⟨hp⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   exact chenFourPrimeFieldBound_of_squareRootBound p
     (chenFourPrimeFieldSquareRootBound_of_five_lt p (by omega))
 

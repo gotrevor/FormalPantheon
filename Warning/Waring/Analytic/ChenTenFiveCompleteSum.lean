@@ -16,7 +16,7 @@ of Chen's two finite-table bounds. -/
 theorem norm_completePowerSum_fifth_twentyFive_le_of_isUnit
     (a : ZMod 25) (ha : IsUnit a) :
     ‖completePowerSum 5 a‖ <= (89 / 5 : Real) := by
-  letI : Fact (1 < 25) := ⟨by norm_num⟩
+  let : Fact (1 < 25) := ⟨by norm_num⟩
   have haZero : a ≠ 0 := ha.ne_zero
   have hPositive : 0 < a.val := ZMod.val_pos.mpr haZero
   have hUpper : a.val < 25 := a.val_lt
@@ -114,7 +114,7 @@ theorem norm_completePowerSum_fifth_five_pow_le_three_halves
         have hzero := completePowerSum_fifth_five a ha
         rw [show (6 : Nat) = 1 + 5 by norm_num,
           completePowerSum_fifth_pow_add_five 1 a ha, hzero]
-        simp
+        simp only [mul_zero, norm_zero]
         positivity
       · exact norm_completePowerSum_fifth_five_pow_three_to_five_le
           (by omega) (by omega) a ha

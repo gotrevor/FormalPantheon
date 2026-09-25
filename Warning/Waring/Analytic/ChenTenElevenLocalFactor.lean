@@ -168,7 +168,7 @@ theorem norm_chenTenSingularCoefficient_eleven_pow_small_le
       ((11 ^ alpha : Nat) : Real) *
         ((((11 ^ (alpha - 1) : Nat) : Real) /
           (11 ^ alpha : Nat)) ^ 15) := by
-  letI : NeZero (11 ^ alpha) := ⟨pow_ne_zero alpha (by norm_num)⟩
+  let : NeZero (11 ^ alpha) := ⟨pow_ne_zero alpha (by norm_num)⟩
   apply norm_chenTenSingularCoefficient_le
   · positivity
   · intro a ha

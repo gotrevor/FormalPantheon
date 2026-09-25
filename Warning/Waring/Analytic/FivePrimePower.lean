@@ -164,7 +164,8 @@ theorem completePowerSum_fifth_recurrence_block (u : Nat) [NeZero u]
     _ = 625 * ∑ y : Fin u,
         ZMod.stdAddChar ((a * y.val ^ 5 : Nat) : ZMod u) := by
       simp only [Finset.mul_sum]
-      simp
+      simp only [Nat.cast_mul, Nat.cast_pow, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
       rw [← Finset.mul_sum]
       rw [← Finset.mul_sum]
       ring

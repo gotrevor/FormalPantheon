@@ -99,7 +99,7 @@ theorem norm_completePowerSum_le_chenTwoFactor {q : Nat} [NeZero q]
   have hAll : ∀ n, motive n := by
     apply Nat.recOnPosPrimePosCoprime
     · intro p alpha hp hAlpha hn b hb
-      letI : NeZero p := ⟨hp.ne_zero⟩
+      let : NeZero p := ⟨hp.ne_zero⟩
       simpa [chenTwoFactor, primeFactors_primePow hp hAlpha] using
         chen_two_primePower hp hAlpha b hb
     · intro hn
@@ -110,8 +110,8 @@ theorem norm_completePowerSum_le_chenTwoFactor {q : Nat} [NeZero q]
     · intro m n hmOne hnOne hcoprime hmInd hnInd hmn b hb
       have hm : m ≠ 0 := by omega
       have hn : n ≠ 0 := by omega
-      letI : NeZero m := ⟨hm⟩
-      letI : NeZero n := ⟨hn⟩
+      let : NeZero m := ⟨hm⟩
+      let : NeZero n := ⟨hn⟩
       let leftCoefficient : ZMod m :=
         (n : ZMod m)⁻¹ * (ZMod.chineseRemainder hcoprime b).1
       let rightCoefficient : ZMod n :=

@@ -106,7 +106,7 @@ theorem exists_norm_goldfeldFourFactorLFunction_leftLine_le_pow :
     simpa [B, T, hwim] using hL q hq chi hchi w hwlo hwhi
   let m := Nat.lcm q1 q
   have hmpos : 0 < m := Nat.lcm_pos (NeZero.pos q1) (NeZero.pos q)
-  letI : NeZero m := ⟨hmpos.ne'⟩
+  let : NeZero m := ⟨hmpos.ne'⟩
   have hqm : q ≤ m := Nat.le_of_dvd hmpos (Nat.dvd_lcm_right q1 q)
   have hm1 : 1 < m := hq.trans_le hqm
   have hmqq : m ≤ q1 * q :=

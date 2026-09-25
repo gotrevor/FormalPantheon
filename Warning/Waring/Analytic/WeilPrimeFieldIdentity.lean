@@ -28,7 +28,7 @@ theorem pointPhase_sum_eq_neg_artinRootSum
       -((artinLPolynomial character b d).reverse.roots.map
         fun z ↦ z ^ 1).sum := by
   let E := FiniteField.Extension K p 1
-  letI : Fintype E := Fintype.ofFinite E
+  let : Fintype E := Fintype.ofFinite E
   let e : K ≃ₐ[K] E :=
     FiniteField.algEquivExtension K p 1 K (by simp)
   have hphase (x : K) :

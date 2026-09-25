@@ -190,7 +190,7 @@ theorem modulusFiberCard_le_tauPow
     _ ≤ (3 * Fintype.card H) ^ ω m * Fintype.card H := by
       apply Nat.mul_le_mul_right
       apply Nat.pow_le_pow_right
-      · haveI : Nonempty H := hH.to_subtype
+      · have : Nonempty H := hH.to_subtype
         have hcard : 0 < Fintype.card H := Fintype.card_pos
         omega
       · exact homega

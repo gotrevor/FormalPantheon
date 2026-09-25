@@ -31,8 +31,8 @@ theorem chenTenSingularCoefficientNat_mul {m q : Nat}
       have hm_one : m = 1 := m.coprime_zero_right.mp hcoprime
       subst m
       simp
-    · letI : NeZero m := ⟨hm⟩
-      letI : NeZero q := ⟨hq⟩
+    · let : NeZero m := ⟨hm⟩
+      let : NeZero q := ⟨hq⟩
       have hmq : m * q ≠ 0 := Nat.mul_ne_zero hm hq
       simp only [chenTenSingularCoefficientNat, dif_neg hm, dif_neg hq,
         dif_neg hmq]

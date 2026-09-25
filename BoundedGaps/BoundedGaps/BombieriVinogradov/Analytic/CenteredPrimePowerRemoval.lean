@@ -172,8 +172,8 @@ theorem
           |thetaProgressionSum y q a -
             Chebyshev.theta (y : ℝ) / (q.totient : ℝ)|)) := by
   rw [maxCenteredThetaProgressionDiscrepancyUpTo, dif_pos hx]
-  simp_rw [maxCenteredThetaProgressionDiscrepancy, dif_pos hq,
-    centeredThetaProgressionDiscrepancy, centeredThetaProgressionError]
+  simp_rw [maxCenteredThetaProgressionDiscrepancy, dif_pos hq]
+  rfl
 
 /-- The endpoint theta maximum costs one global prime-power remainder beyond
 the endpoint psi maximum. -/

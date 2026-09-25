@@ -46,7 +46,7 @@ private theorem mem_support_divisor_inducingEulerProduct_iff
     MeromorphicOn.AnalyticOnNhd.divisor_apply hA hsU]
   lift analyticOrderAt (inducingEulerProduct chi) s to ℕ using htop
     with n hn
-  simp only [ENat.map_coe, WithTop.untop₀_coe]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
   constructor
   · intro hnInt
     have hnNat : n ≠ 0 := by exact_mod_cast hnInt

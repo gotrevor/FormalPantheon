@@ -153,7 +153,7 @@ theorem eval_fullTracePolynomial_pointPhase_extension
             ((algebraMap (ZMod p)
               (FiniteField.Extension (ZMod p) p (2 * (h + 3)))) ∘ b) x)) := by
   let E := FiniteField.Extension (ZMod p) p (2 * (h + 3))
-  letI : CharP E p :=
+  let : CharP E p :=
     (Algebra.charP_iff (ZMod p) E p).mp (ZMod.charP p)
   apply eval_fullTracePolynomial_pointPhase_eq_algebraMap_trace
   simpa using

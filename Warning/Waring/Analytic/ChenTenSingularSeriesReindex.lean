@@ -123,7 +123,7 @@ theorem sum_chenTenIndexedSingularTerm_eq_chenTenSingularSeriesPartial
       have hmul : q * q ≤ P := by
         simpa [Q] using (Nat.le_sqrt.mp (by simpa [Q] using hqQ))
       simpa [pow_two] using hmul
-    letI : NeZero q := ⟨Nat.ne_of_gt hqpos⟩
+    let : NeZero q := ⟨Nat.ne_of_gt hqpos⟩
     rw [sum_chenTenIndexedSingularTerm_fiber P N q hqpos hqcut]
     simp [chenTenSingularCoefficientNat, hq0]
 

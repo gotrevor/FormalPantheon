@@ -191,7 +191,7 @@ def finPrimeBlocks (p s : Nat) : Fin s × Fin p ≃ Fin (p * s) :=
 theorem sum_fin_prime_dvd (p s : Nat) (hp : p.Prime) :
     ∑ eta : Fin (p * s),
       (if p ∣ eta.val then (p : Complex) else 0) = p * s := by
-  letI : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
   rw [← (finPrimeBlocks p s).sum_comp]
   rw [Fintype.sum_prod_type]
   calc
@@ -372,7 +372,8 @@ theorem completePowerSum_fifth_prime_recurrence_block (p u : Nat)
     _ = (p ^ 4 : Nat) * ∑ y : Fin u,
         ZMod.stdAddChar ((a * y.val ^ 5 : Nat) : ZMod u) := by
       simp only [Finset.mul_sum]
-      simp
+      simp only [Nat.cast_mul, Nat.cast_pow, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul]
       rw [← Finset.mul_sum]
       rw [← Finset.mul_sum]
       ring

@@ -32,9 +32,9 @@ theorem card_trace_pointPhase_fiber_le
       traceFiberBound p h d := by
   classical
   let E := FiniteField.Extension (ZMod p) p (2 * (h + 3))
-  letI : CharP E p :=
+  let : CharP E p :=
     (Algebra.charP_iff (ZMod p) E p).mp (ZMod.charP p)
-  letI : Fintype E := Fintype.ofFinite E
+  let : Fintype E := Fintype.ofFinite E
   let f : E[X] := mappedPointPhasePolynomial (E := E) b
   let points : Finset E := Finset.univ.filter fun x : E ↦
     Algebra.trace (ZMod p) E

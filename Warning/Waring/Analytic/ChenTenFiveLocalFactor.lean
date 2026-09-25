@@ -31,7 +31,7 @@ private theorem norm_chenTenSingularTerm_five_twentyFive_le_majorant
     ‖if IsUnit (ZMod.finEquiv 25 a) then
         chenTenSingularTerm 25 N (ZMod.finEquiv 25 a) else 0‖ <=
       fiveTwentyFiveMajorant a := by
-  letI : Fact (1 < 25) := ⟨by norm_num⟩
+  let : Fact (1 < 25) := ⟨by norm_num⟩
   rw [zmod_finEquiv_apply]
   by_cases hExceptional :
       a.val = 3 ∨ a.val = 4 ∨ a.val = 21 ∨ a.val = 22
@@ -86,7 +86,7 @@ private theorem norm_chenTenSingularTerm_five_twentyFive_le_majorant
 theorem norm_chenTenSingularCoefficientNat_five_sq_le (N : Nat) :
     ‖chenTenSingularCoefficientNat N 25‖ <=
       4 * (89 / 125 : Real) ^ 15 + 16 * (3 / 5 : Real) ^ 15 := by
-  letI : NeZero 25 := ⟨by norm_num⟩
+  let : NeZero 25 := ⟨by norm_num⟩
   have hq : (25 : Nat) ≠ 0 := by norm_num
   simp only [chenTenSingularCoefficientNat, dif_neg hq]
   unfold chenTenSingularCoefficient
@@ -142,7 +142,7 @@ theorem norm_chenTenSingularCoefficientNat_five_pow_le_three_halves
     ‖chenTenSingularCoefficientNat N (5 ^ alpha)‖ <=
       (3 / 2 : Real) ^ 15 *
         (((5 ^ alpha : Nat) : Real) ^ (-2 : Real)) := by
-  letI : NeZero 5 := ⟨by norm_num⟩
+  let : NeZero 5 := ⟨by norm_num⟩
   apply norm_chenTenSingularCoefficientNat_primePow_le_of_completePowerSum
     (3 / 2 : Real) (by norm_num) N
   intro a ha

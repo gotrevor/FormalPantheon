@@ -35,7 +35,7 @@ theorem maynardDivTotientAF_apply (n : ℕ) :
     maynardDivTotientAF n = (n : ℝ) / Nat.totient n := by
   unfold maynardDivTotientAF
   rw [ArithmeticFunction.pdiv_apply]
-  simp [maynardTotientAF]
+  rfl
 
 theorem maynardDivTotientAF_multiplicative :
     maynardDivTotientAF.IsMultiplicative :=

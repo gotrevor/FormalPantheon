@@ -73,12 +73,14 @@ theorem faceCoordinateEquiv_symm_apply {n : ℕ} (m : Fin (n + 1))
   apply Prod.ext
   · simp [maynardInsertCoordinate]
   · funext j
-    simp [maynardInsertCoordinate, j.2]
+    change t j = maynardInsertCoordinate m x t j.1
+    rw [maynardInsertCoordinate_off m x t j.1 j.2]
+    congr
 
 theorem faceCoordinateEquiv_measurePreserving {n : ℕ} (m : Fin (n + 1)) :
     MeasurePreserving (faceCoordinateEquiv m) volume volume := by
   let p : Fin (n + 1) → Prop := fun i => i = m
-  letI : Fintype {i : Fin (n + 1) // p i} := Subtype.fintype p
+  let : Fintype {i : Fin (n + 1) // p i} := Subtype.fintype p
   let e := MeasurableEquiv.piEquivPiSubtypeProd
     (fun _ : Fin (n + 1) => ℝ) p
   let e1 := MeasurableEquiv.piUnique
@@ -227,7 +229,10 @@ theorem face_mem_of_insert_mem_simplex {n : ℕ} (m : Fin (n + 1))
   refine ⟨?_, ?_⟩
   · intro j
     have hj := (h.1 j.1 (by simp)).1
-    simpa [maynardInsertCoordinate, j.2] using hj
+    have hcoord : maynardInsertCoordinate m x t j.1 = t j := by
+      rw [maynardInsertCoordinate_off m x t j.1 j.2]
+      congr
+    simpa only [hcoord] using hj
   · have hx0 := (h.1 m (by simp)).1
     have hx0' : 0 ≤ x := by
       simpa [maynardInsertCoordinate] using hx0
@@ -277,7 +282,7 @@ theorem faceReindexEquiv_mem_faceSimplex_iff {n : ℕ}
       u ∈ maynardSimplex n := by
   rw [maynardSimplex_eq_radius]
   unfold maynardFaceSimplex maynardSimplexRadius
-  simp only [Set.mem_setOf_eq, faceReindexEquiv_sum]
+  simp only [Set.mem_ofPred_eq, faceReindexEquiv_sum]
   constructor
   · rintro ⟨hu, hsum⟩
     exact ⟨fun i => by

@@ -55,13 +55,13 @@ theorem reciprocalRootLogDerivative_cons
 factor. -/
 theorem X_mul_derivativeFun_reciprocalRootFactor (a : Complex) :
     PowerSeries.X *
-        PowerSeries.derivativeFun (reciprocalRootFactor a) =
+        (PowerSeries.derivative Complex) (reciprocalRootFactor a) =
       reciprocalRootFactor a * reciprocalRootLogTerm a := by
   have hinverse : localEuler 1 a * reciprocalRootFactor a = 1 := by
     simpa only [reciprocalRootFactor, pow_one] using
       (localEuler_mul_one_sub (R := Complex) a (e := 1) one_ne_zero)
   have hderivative :
-      PowerSeries.derivativeFun (reciprocalRootFactor a) =
+      (PowerSeries.derivative Complex) (reciprocalRootFactor a) =
         PowerSeries.C (-a) := by
     change PowerSeries.derivative Complex
       (1 - PowerSeries.C a * PowerSeries.X) = _
@@ -98,29 +98,28 @@ theorem coeff_reciprocalRootLogTerm (a : Complex) {n : Nat}
 /-- The reciprocal-root product satisfies `X A' = A C`. -/
 theorem X_mul_derivativeFun_reciprocalRootProduct
     (s : Multiset Complex) :
-    PowerSeries.X * PowerSeries.derivativeFun (reciprocalRootProduct s) =
+    PowerSeries.X * (PowerSeries.derivative Complex) (reciprocalRootProduct s) =
       reciprocalRootProduct s * reciprocalRootLogDerivative s := by
   induction s using Multiset.induction_on with
   | empty =>
-      simp [reciprocalRootProduct, reciprocalRootLogDerivative,
-        PowerSeries.derivativeFun_one]
+      simp [reciprocalRootProduct, reciprocalRootLogDerivative]
   | cons a s ih =>
       rw [reciprocalRootProduct_cons,
         reciprocalRootLogDerivative_cons]
-      rw [PowerSeries.derivativeFun_mul]
+      rw [Derivation.leibniz]
       simp only [smul_eq_mul]
       calc
         PowerSeries.X *
             (reciprocalRootFactor a *
-                PowerSeries.derivativeFun (reciprocalRootProduct s) +
+                (PowerSeries.derivative Complex) (reciprocalRootProduct s) +
               reciprocalRootProduct s *
-                PowerSeries.derivativeFun (reciprocalRootFactor a)) =
+                (PowerSeries.derivative Complex) (reciprocalRootFactor a)) =
             reciprocalRootFactor a *
                 (PowerSeries.X *
-                  PowerSeries.derivativeFun (reciprocalRootProduct s)) +
+                  (PowerSeries.derivative Complex) (reciprocalRootProduct s)) +
               reciprocalRootProduct s *
                 (PowerSeries.X *
-                  PowerSeries.derivativeFun (reciprocalRootFactor a)) := by
+                  (PowerSeries.derivative Complex) (reciprocalRootFactor a)) := by
           rw [mul_add]
           congr 1 <;> ac_rfl
         _ = reciprocalRootFactor a *
@@ -187,11 +186,15 @@ theorem coe_artinLPolynomial_eq_reciprocalRootProduct
           (fun a ↦ ((1 - Polynomial.C a * Polynomial.X :
             Polynomial Complex) : PowerSeries Complex))).prod := by
       simpa only [Polynomial.coeToPowerSeries.ringHom_apply,
-        Multiset.map_map, Function.comp_apply] using
+        Multiset.map_map, Function.comp_def] using
         (map_multiset_prod Polynomial.coeToPowerSeries.ringHom
           (s.map (fun a ↦ 1 - Polynomial.C a * Polynomial.X)))
     _ = reciprocalRootProduct s := by
-      simp [reciprocalRootProduct, reciprocalRootFactor]
+      unfold reciprocalRootProduct
+      apply congrArg Multiset.prod
+      apply Multiset.map_congr rfl
+      intro a _
+      simp [reciprocalRootFactor]
 
 /-- The Artin coefficient polynomial satisfies the reciprocal-root
 logarithmic derivative identity. -/
@@ -199,7 +202,7 @@ theorem X_mul_derivativeFun_artinLPolynomial
     {K : Type*} [Field K] [Fintype K]
     (character : AddChar K Complex) (b : Fin 5 → K) {d : Nat}
     (hdpos : 0 < d) :
-    PowerSeries.X * PowerSeries.derivativeFun
+    PowerSeries.X * (PowerSeries.derivative Complex)
         (artinLPolynomial character b d : PowerSeries Complex) =
       (artinLPolynomial character b d : PowerSeries Complex) *
         reciprocalRootLogDerivative

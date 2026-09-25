@@ -33,12 +33,12 @@ theorem norm_extension_pointPhase_sum_le
         (Weil.pointPhase ((algebraMap (ZMod p) E) ∘ b) x))‖ ≤
       (p * (d * (p - 1) * p + 1) * p ^ (h + 3) : Nat) := by
   classical
-  letI : NeZero p := ⟨by omega⟩
-  letI : NeZero (2 * (h + 3)) := ⟨by omega⟩
+  let : NeZero p := ⟨by omega⟩
+  let : NeZero (2 * (h + 3)) := ⟨by omega⟩
   let E := FiniteField.Extension (ZMod p) p (2 * (h + 3))
-  letI : CharP E p :=
+  let : CharP E p :=
     (Algebra.charP_iff (ZMod p) E p).mp (ZMod.charP p)
-  letI : Fintype E := Fintype.ofFinite E
+  let : Fintype E := Fintype.ofFinite E
   let phaseTrace : E → ZMod p := fun x ↦
     Algebra.trace (ZMod p) E
       (Weil.pointPhase ((algebraMap (ZMod p) E) ∘ b) x)

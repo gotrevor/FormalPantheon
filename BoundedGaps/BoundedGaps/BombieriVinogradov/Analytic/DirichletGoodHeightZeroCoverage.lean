@@ -140,7 +140,7 @@ private theorem mem_support_divisor_riemannZetaOne_of_zero
   rw [Function.mem_support,
     MeromorphicOn.AnalyticOnNhd.divisor_apply hA hrhoU]
   lift analyticOrderAt riemannZeta₁ rho to ℕ using htop with n hn
-  simp only [ENat.map_coe, WithTop.untop₀_coe]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
   have horder : analyticOrderAt riemannZeta₁ rho ≠ 0 :=
     (differentiable_riemannZeta₁.analyticAt rho
       |>.analyticOrderAt_ne_zero).mpr hzero

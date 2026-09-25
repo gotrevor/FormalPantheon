@@ -148,7 +148,7 @@ theorem norm_centeredTwistedChebyshevSum_le_log_sq_add_primitive
         ‖centeredTwistedChebyshevSum
           x χ.conductor χ.primitiveCharacter‖ := by
   have hq0 : q ≠ 0 := by omega
-  letI : NeZero q := ⟨hq0⟩
+  let : NeZero q := ⟨hq0⟩
   have hdiff := centeredPrimitive_sub_centered_eq (x := x) χ
   have hraw := norm_primitiveTwistedChebyshevSum_sub_le_log_mul_sq χ hx hq
   have hcenter :
@@ -194,7 +194,7 @@ theorem inv_totient_mul_sum_norm_centered_le_log_sq_add_primitive
             ‖centeredTwistedChebyshevSum
               x χ.conductor χ.primitiveCharacter‖ := by
   have hq0 : q ≠ 0 := by omega
-  letI : NeZero q := ⟨hq0⟩
+  let : NeZero q := ⟨hq0⟩
   have hpoint : ∀ χ : DirichletCharacter ℂ q,
       ‖centeredTwistedChebyshevSum x q χ‖ ≤
         (Real.log ((q * x : ℕ) : ℝ)) ^ 2 +
@@ -259,7 +259,7 @@ theorem abs_chebyshevProgressionSum_sub_global_le_log_sq_add_primitive_average
             ‖centeredTwistedChebyshevSum
               x χ.conductor χ.primitiveCharacter‖ := by
   have hq0 : q ≠ 0 := by omega
-  letI : NeZero q := ⟨hq0⟩
+  let : NeZero q := ⟨hq0⟩
   exact (abs_chebyshevProgressionSum_sub_global_le_centered_average ha).trans
     (inv_totient_mul_sum_norm_centered_le_log_sq_add_primitive hx hq)
 

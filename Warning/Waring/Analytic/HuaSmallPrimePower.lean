@@ -53,9 +53,9 @@ theorem norm_fivePolynomialCompleteSum_primePower_le_hua
     ‖@fivePolynomialCompleteSum (p ^ alpha)
         ⟨pow_ne_zero alpha hp.ne_zero⟩ a‖ ≤
       125 * (((p ^ alpha : Nat) : Real) ^ (4 / 5 : Real)) := by
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : NeZero p := ⟨hp.ne_zero⟩
-  letI : NeZero (p ^ alpha) := ⟨pow_ne_zero alpha hp.ne_zero⟩
+  let : Fact p.Prime := ⟨hp⟩
+  let : NeZero p := ⟨hp.ne_zero⟩
+  let : NeZero (p ^ alpha) := ⟨pow_ne_zero alpha hp.ne_zero⟩
   rw [fivePolynomialCompleteSum_eq_integerRepresentatives]
   rw [← integerFormalPolynomialCompleteSum_fifthPolynomialFormal]
   apply hua_fifthPolynomialFormal_primePower_bound p alpha hpSmall hAlpha

@@ -23,7 +23,7 @@ theorem diophantineMinWeight_nonneg (q P : Nat) [NeZero q]
   by_cases hh : h = 0
   · simp [diophantineMinWeight, hh]
   · simp only [diophantineMinWeight, hh, ↓reduceIte]
-    exact le_min (by positivity) (by simp [leastResidueWeight]; positivity)
+    exact le_min (by positivity) (by dsimp only [leastResidueWeight]; positivity)
 
 /-- One complete residue system costs at most its zero term plus the paired
 harmonic least-residue sum. -/

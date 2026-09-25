@@ -269,7 +269,7 @@ theorem norm_dirichletCharacterPrefixSum_le_two_mul_sqrt_mul_log
     exact hchi (DirichletCharacter.eq_one_iff_conductor_eq_one.mpr hd)
   have hd : 1 < d := by omega
   have hdLeq : d ≤ q := Nat.le_of_dvd (NeZero.pos q) hdDvd
-  letI : NeZero d := ⟨hdPos.ne'⟩
+  let : NeZero d := ⟨hdPos.ne'⟩
   have hscalePos :
       0 < Real.sqrt (d : ℝ) * Real.log (d : ℝ) :=
     mul_pos (Real.sqrt_pos.2 (by exact_mod_cast hdPos))

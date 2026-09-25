@@ -100,7 +100,7 @@ theorem norm_goldfeldContourResidue_le
       _ ≤ 512 * delta * (q : ℝ) ^ (delta / 2) *
           (Real.log (q : ℝ)) ^ 2 := by
         gcongr
-  letI : NeZero (Nat.lcm q1 q) :=
+  let : NeZero (Nat.lcm q1 q) :=
     ⟨Nat.lcm_ne_zero (NeZero.ne q1) (NeZero.ne q)⟩
   have hlcmPos : 0 < Nat.lcm q1 q := NeZero.pos _
   have hq1lcm : q1 ≤ Nat.lcm q1 q :=

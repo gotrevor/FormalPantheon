@@ -26,7 +26,7 @@ theorem lambdaQuotientWeightSum_le_squarefreeTauFirstMean
   let T := (lambdaQuotientTupleSupport H R d).image (divisorTupleProduct H)
   let P := lambdaDivisorQuotientProductSupport H R d
   have hk : 1 ≤ k := by
-    letI : Nonempty H := hH.to_subtype
+    let : Nonempty H := hH.to_subtype
     exact Fintype.card_pos
   calc
     lambdaQuotientWeightSum H R d ≤
@@ -79,7 +79,7 @@ theorem abs_maynardCoefficient_le_sharp_log
     |maynardCoefficient H R W F d| ≤
       B * (1 + Real.log R) ^ (2 * (Fintype.card H) ^ 2) := by
   have hk : 1 ≤ Fintype.card H := by
-    letI : Nonempty H := hH.to_subtype
+    let : Nonempty H := hH.to_subtype
     exact Fintype.card_pos
   calc
     |maynardCoefficient H R W F d| ≤

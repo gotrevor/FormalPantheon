@@ -49,8 +49,8 @@ theorem maxCenteredProgressionDiscrepancyUpTo_eq_sup_endpoint_residues
           |chebyshevProgressionSum y q a -
             Chebyshev.psi (y : ℝ) / (q.totient : ℝ)|)) := by
   rw [maxCenteredProgressionDiscrepancyUpTo, dif_pos hx]
-  simp_rw [maxCenteredProgressionDiscrepancy, dif_pos hq,
-    centeredProgressionDiscrepancy]
+  simp_rw [maxCenteredProgressionDiscrepancy, dif_pos hq]
+  rfl
 
 /-- The fixed-modulus source discrepancy is bounded by its elementary
 correction plus the inducing-primitive centered character sum. -/

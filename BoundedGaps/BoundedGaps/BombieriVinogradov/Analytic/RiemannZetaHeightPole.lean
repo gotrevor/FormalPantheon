@@ -49,7 +49,7 @@ private lemma divisor_riemannZeta₁_radiusTwo_apply
         (Set.subset_univ (closedBall ((2 : ℂ) + t * I) 2)))
       (mem_closedBall.mpr hrho)]
     have hfinite := analyticOrderAt_riemannZeta₁_ne_top rho
-    rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_coe,
+    rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_natCast,
       WithTop.untop₀_coe]
   · rw [if_neg hrho,
       Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _

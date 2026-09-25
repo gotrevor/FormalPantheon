@@ -67,7 +67,7 @@ private theorem exists_unitInterval_point_away_from_finite
   have hf_near (i : Fin (n + 1)) :
       |grid i - (f i : ℝ)| < radius :=
     Classical.choose_spec (hnear i)
-  letI := hS.fintype
+  let := hS.fintype
   have hcard : Fintype.card S < Fintype.card (Fin (n + 1)) := by
     simp only [Set.fintypeCard_eq_ncard, Fintype.card_fin]
     dsimp [n]

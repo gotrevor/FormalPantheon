@@ -182,7 +182,7 @@ theorem exists_siegelWalfisz_primitiveCenteredEndpointMaximum_le :
       hdLog.trans (by simpa [L, l] using hpower)
     have hXsLtY : Xs < y := by
       exact_mod_cast hXsRoot.trans_lt hyLarge
-    letI : NeZero d := ⟨by omega⟩
+    let : NeZero d := ⟨by omega⟩
     have hpointY := hpoint y (by omega) d ψ.1
       (primitiveCharacter_ne_one_of_one_lt hd ψ) hdLogY
     have hquarter : L / 4 ≤ l := by linarith

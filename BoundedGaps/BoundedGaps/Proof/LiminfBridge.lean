@@ -49,7 +49,7 @@ theorem liminf_natCast_le_iff (u : ℕ → ℕ) (C : ℕ) :
 theorem nthPrime_isConsecutivePrimePair (n : ℕ) :
     IsConsecutivePrimePair (Nat.nth Nat.Prime n)
       (Nat.nth Nat.Prime (n + 1)) := by
-  have hmono := Nat.nth_strictMono Nat.infinite_setOf_prime
+  have hmono := Nat.nth_strictMono Nat.infinite_setOfPred_prime
   refine ⟨Nat.prime_nth_prime n, Nat.prime_nth_prime (n + 1),
     hmono (Nat.lt_succ_self n), ?_⟩
   intro r hleft hright hr
@@ -65,7 +65,7 @@ theorem paperLiminfStatement_infinitelyManyBoundedConsecutiveGaps
   have hNprimeN : N < Nat.nth Nat.Prime N :=
     (show N < N + 2 by omega).trans_le (Nat.add_two_le_nth_prime N)
   have hprimeNn : Nat.nth Nat.Prime N < Nat.nth Nat.Prime n :=
-    (Nat.nth_strictMono Nat.infinite_setOf_prime) hNn
+    (Nat.nth_strictMono Nat.infinite_setOfPred_prime) hNn
   exact ⟨Nat.nth Nat.Prime n, Nat.nth Nat.Prime (n + 1),
     hNprimeN.trans hprimeNn, nthPrime_isConsecutivePrimePair n, hgap⟩
 
@@ -77,26 +77,26 @@ theorem infinitelyManyBoundedConsecutiveGaps_paperLiminfStatement
     h (Nat.nth Nat.Prime (N + 1))
   obtain ⟨hpp, hqp, hpq, hbetween⟩ := hpair
   have hp_range : p ∈ Set.range (Nat.nth Nat.Prime) := by
-    rw [Nat.range_nth_of_infinite Nat.infinite_setOf_prime]
+    rw [Nat.range_nth_of_infinite Nat.infinite_setOfPred_prime]
     exact hpp
   obtain ⟨m, rfl⟩ := hp_range
   have hq_range : q ∈ Set.range (Nat.nth Nat.Prime) := by
-    rw [Nat.range_nth_of_infinite Nat.infinite_setOf_prime]
+    rw [Nat.range_nth_of_infinite Nat.infinite_setOfPred_prime]
     exact hqp
   obtain ⟨j, rfl⟩ := hq_range
   have hNm : N < m := by
     have : N + 1 < m :=
-      (Nat.nth_lt_nth Nat.infinite_setOf_prime).mp hp_large
+      (Nat.nth_lt_nth Nat.infinite_setOfPred_prime).mp hp_large
     omega
   have hmj : m < j :=
-    (Nat.nth_lt_nth Nat.infinite_setOf_prime).mp hpq
+    (Nat.nth_lt_nth Nat.infinite_setOfPred_prime).mp hpq
   have hj : j = m + 1 := by
     apply Nat.le_antisymm
     · apply Nat.le_of_not_gt
       intro hsuccj
       exact hbetween (Nat.nth Nat.Prime (m + 1))
-        ((Nat.nth_strictMono Nat.infinite_setOf_prime) (Nat.lt_succ_self m))
-        ((Nat.nth_strictMono Nat.infinite_setOf_prime) hsuccj)
+        ((Nat.nth_strictMono Nat.infinite_setOfPred_prime) (Nat.lt_succ_self m))
+        ((Nat.nth_strictMono Nat.infinite_setOfPred_prime) hsuccj)
         (Nat.prime_nth_prime (m + 1))
     · omega
   subst j

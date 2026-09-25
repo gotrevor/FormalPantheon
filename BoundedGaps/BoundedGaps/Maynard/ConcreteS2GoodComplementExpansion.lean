@@ -90,9 +90,12 @@ theorem eventually_normalizedEngelsmaS2CoordinateFiberGoodComplementOuterMoment_
       rw [Finset.card_erase_of_mem (Finset.mem_univ m)]
       simpa using BoundedGaps.engelsmaTuple_card
     have hoff : Fintype.card H = 104 := by
-      simp [H, engelsmaOffFaceFinset,
-        Finset.card_erase_of_mem m.property,
-        BoundedGaps.engelsmaTuple_card]
+      calc
+        Fintype.card H = H.card := Fintype.card_coe _
+        _ = 104 := by
+          change (engelsmaOffFaceFinset m).card = 104
+          rw [engelsmaOffFaceFinset, Finset.card_erase_of_mem m.property,
+            BoundedGaps.engelsmaTuple_card]
     omega
   have hW : W = primorial D := by
     simp [W, D, engelsmaMaynardModulus]

@@ -132,7 +132,7 @@ theorem exists_norm_LFunction_closedStrip_le_pow :
   refine ⟨A + 2, by omega, ?_⟩
   intro q _ hq chi hchi s hslo hshi
   let d := chi.conductor
-  letI : NeZero d := ⟨chi.conductor_ne_zero⟩
+  let : NeZero d := ⟨chi.conductor_ne_zero⟩
   have hd1 : 1 < d := by
     have hdne : d ≠ 1 := by
       intro hd

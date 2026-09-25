@@ -43,7 +43,7 @@ theorem vaughanTwistedSumThreeSmallEndpointMaximum_level_one_lt_endpoint_mul_log
       (x : ℝ) * (Real.log ((x : ℝ) * U)) ^ 2 := by
   unfold vaughanTwistedSumThreeSmallEndpointMaximum
   rw [dif_pos (by omega)]
-  rw [Finset.sup'_lt_iff]
+  apply (Finset.sup'_lt_iff _).2
   intro y hy
   exact norm_vaughanTwistedSumThreeSmall_level_one_lt_endpoint_mul_log_sq
     hx hU (Finset.mem_Icc.mp hy).2 χ
@@ -61,7 +61,7 @@ theorem vaughanTwistedSumThreeSmallEndpointMaximum_lt_sqrt_mul_cutoff_mul_log_sq
         (Real.log ((x : ℝ) * U)) ^ 2 := by
   unfold vaughanTwistedSumThreeSmallEndpointMaximum
   rw [dif_pos (by omega)]
-  rw [Finset.sup'_lt_iff]
+  apply (Finset.sup'_lt_iff _).2
   intro y _hy
   exact norm_vaughanTwistedSumThreeSmall_lt_sqrt_mul_cutoff_mul_log_sq
     hx hU hq hqQ hQsqrt χ hχ

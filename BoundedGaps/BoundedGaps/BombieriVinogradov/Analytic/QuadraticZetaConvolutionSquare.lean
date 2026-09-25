@@ -25,8 +25,9 @@ theorem one_le_zetaMul_prime_pow_two_mul
     {q p k : ℕ} [NeZero q] {chi : DirichletCharacter ℂ q}
     (hsquare : chi ^ 2 = 1) (hp : p.Prime) :
     (1 : ℂ) ≤ chi.zetaMul (p ^ (2 * k)) := by
-  simp only [DirichletCharacter.zetaMul, toArithmeticFunction,
-    coe_zeta_mul_apply, coe_mk, Nat.sum_divisors_prime_pow hp,
+  change (1 : ℂ) ≤ (ArithmeticFunction.zeta * toArithmeticFunction (chi ·)) (p ^ (2 * k))
+  rw [coe_zeta_mul_apply]
+  simp only [toArithmeticFunction, coe_mk, Nat.sum_divisors_prime_pow hp,
     pow_eq_zero_iff', hp.ne_zero, ne_eq, false_and, ↓reduceIte,
     Nat.cast_pow, map_pow]
   rcases MulChar.isQuadratic_iff_sq_eq_one.mpr hsquare p with h | h | h

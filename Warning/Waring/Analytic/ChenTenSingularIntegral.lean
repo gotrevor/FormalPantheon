@@ -180,7 +180,7 @@ private theorem norm_setIntegral_chenTenSingularIntegralKernel_Iic_neg_le
 private theorem tail_set_eq_outer_intervals {r : Real} :
     {z : Real | r ≤ |z|} = Iic (-r) ∪ Ici r := by
   ext z
-  simp only [mem_setOf_eq, mem_union, mem_Iic, mem_Ici]
+  simp only [mem_ofPred_eq, mem_union, mem_Iic, mem_Ici]
   constructor
   · intro hz
     by_cases hzr : r ≤ z

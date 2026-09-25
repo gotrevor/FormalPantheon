@@ -26,7 +26,7 @@ theorem norm_pointPhase_sum_le
     (hb : ∀ i : Fin 5, d < i.val + 1 → b i = 0) :
     ‖∑ x : ZMod p, ZMod.stdAddChar (pointPhase b x)‖ ≤
       ((d - 1 : Nat) : Real) * Real.sqrt (p : Real) := by
-  letI : NeZero p := ⟨by omega⟩
+  let : NeZero p := ⟨by omega⟩
   have hcharacter :
       (ZMod.stdAddChar : AddChar (ZMod p) Complex) ≠ 1 := by
     intro htrivial

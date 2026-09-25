@@ -42,7 +42,7 @@ theorem divisor_riemannZeta₁_apply_eq_analyticOrderNatAt
   rw [MeromorphicOn.AnalyticOnNhd.divisor_apply
     (analyticOnNhd_riemannZeta₁_fixedDisk.mono (Set.subset_univ U)) hsU]
   have hfinite := analyticOrderAt_riemannZeta₁_ne_top_fixedDisk s
-  rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_coe,
+  rw [← Nat.cast_analyticOrderNatAt hfinite, ENat.map_natCast,
     WithTop.untop₀_coe]
 
 /-- Regularized-zeta divisor support is exactly regularized-zeta vanishing. -/
@@ -55,7 +55,7 @@ theorem mem_support_divisor_riemannZeta₁_iff
       (analyticOnNhd_riemannZeta₁_fixedDisk.mono (Set.subset_univ U)) hsU]
   have htop := analyticOrderAt_riemannZeta₁_ne_top_fixedDisk s
   lift analyticOrderAt riemannZeta₁ s to ℕ using htop with n hn
-  simp only [ENat.map_coe, WithTop.untop₀_coe]
+  simp only [ENat.map_natCast, WithTop.untop₀_coe]
   constructor
   · intro hnInt
     have hnNat : n ≠ 0 := by exact_mod_cast hnInt

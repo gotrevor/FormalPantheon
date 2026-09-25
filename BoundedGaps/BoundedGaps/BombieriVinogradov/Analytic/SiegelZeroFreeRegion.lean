@@ -131,7 +131,7 @@ theorem exists_siegelRealCharacterZeroFree :
       exact hchi
         (DirichletCharacter.eq_one_iff_conductor_eq_one.mpr hconductor)
     omega
-  letI : NeZero chi.conductor := ⟨chi.conductor_ne_zero⟩
+  let : NeZero chi.conductor := ⟨chi.conductor_ne_zero⟩
   have hprimitiveNeOne : chi.primitiveCharacter ≠ 1 := by
     intro hprincipal
     apply hchi

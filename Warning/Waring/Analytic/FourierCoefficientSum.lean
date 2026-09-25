@@ -76,7 +76,7 @@ theorem sum_leastResidueWeight_odd (n : Nat) :
     (∑ h : ZMod (2 * n + 1), leastResidueWeight (2 * n + 1) h) ≤
       (2 * n + 1 : Nat) * (harmonic n : Real) := by
   let q : Nat := 2 * n + 1
-  haveI : NeZero q := ⟨by dsimp [q]; omega⟩
+  have : NeZero q := ⟨by dsimp [q]; omega⟩
   let distance : ZMod q → Nat := fun h ↦ h.valMinAbs.natAbs
   have hqHalf : q / 2 = n := by dsimp [q]; omega
   have hmap : ∀ h ∈ (Finset.univ : Finset (ZMod q)),
@@ -131,7 +131,7 @@ theorem sum_leastResidueWeight_even (n : Nat) :
     (∑ h : ZMod (2 * (n + 1)), leastResidueWeight (2 * (n + 1)) h) ≤
       (2 * (n + 1) : Nat) * (harmonic n : Real) + 1 := by
   let q : Nat := 2 * (n + 1)
-  haveI : NeZero q := ⟨by dsimp [q]; omega⟩
+  have : NeZero q := ⟨by dsimp [q]; omega⟩
   let distance : ZMod q → Nat := fun h ↦ h.valMinAbs.natAbs
   have hqHalf : q / 2 = n + 1 := by dsimp [q]; omega
   have hmap : ∀ h ∈ (Finset.univ : Finset (ZMod q)),

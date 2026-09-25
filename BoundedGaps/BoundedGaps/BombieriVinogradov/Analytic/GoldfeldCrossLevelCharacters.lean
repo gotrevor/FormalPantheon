@@ -31,7 +31,7 @@ theorem goldfeldCharactersDistinct_same_level_iff
     {q : ℕ} [NeZero q]
     (chi1 chi : DirichletCharacter Complex q) :
     goldfeldCharactersDistinct chi1 chi ↔ chi1 ≠ chi := by
-  letI : NeZero (Nat.lcm q q) :=
+  let : NeZero (Nat.lcm q q) :=
     ⟨Nat.lcm_ne_zero (NeZero.ne q) (NeZero.ne q)⟩
   unfold goldfeldCharactersDistinct
   rw [show Nat.dvd_lcm_right q q = Nat.dvd_lcm_left q q from
@@ -49,7 +49,7 @@ theorem goldfeldCharactersDistinct_of_modulus_ne
     (hprimitive : DirichletCharacter.IsPrimitive chi)
     (hmodulus : q1 ≠ q) :
     goldfeldCharactersDistinct chi1 chi := by
-  letI : NeZero (Nat.lcm q1 q) :=
+  let : NeZero (Nat.lcm q1 q) :=
     ⟨Nat.lcm_ne_zero (NeZero.ne q1) (NeZero.ne q)⟩
   rw [goldfeldCharactersDistinct]
   intro heq

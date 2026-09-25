@@ -82,8 +82,9 @@ theorem cellIndex_injective :
     have hi := congrFun h i
     by_cases hs : s i
     · by_cases ht : t i
-      · simp [cellIndex, hs, ht] at hi
-        exact_mod_cast hi
+      · have hi' : (a i : Int) = b i := by
+          simpa [cellIndex, hs, ht] using hi
+        exact_mod_cast hi'
       · simp [cellIndex, hs, ht] at hi
         have ha : (0 : Int) ≤ (a i : Int) := by omega
         have hb : (0 : Int) ≤ (b i : Int) := by omega
@@ -93,8 +94,9 @@ theorem cellIndex_injective :
         have ha : (0 : Int) ≤ (a i : Int) := by omega
         have hb : (0 : Int) ≤ (b i : Int) := by omega
         omega
-      · simp [cellIndex, hs, ht] at hi
-        exact_mod_cast hi
+      · have hi' : (a i : Int) = b i := by
+          simpa [cellIndex, hs, ht] using hi
+        exact_mod_cast hi'
   subst b
   have hst : s = t := by
     funext i
@@ -154,7 +156,10 @@ theorem signedCell_measurable (a : Fin 15 → Nat) (s : Fin 15 → Bool) :
 
 /-- `K15` is the cardinality of the finite set of valid tuples. -/
 theorem K15_eq_validTuples15_card (X : Nat) : K15 X = (validTuples15 X).card := by
-  simp [K15, validTuples15, valid15]
+  unfold K15 validTuples15
+  apply congrArg Finset.card
+  ext a
+  simp only [Finset.mem_filter, valid15]
 
 /-- Adding all fifteen sign choices multiplies the valid-tuple count by `2 ^ 15`. -/
 theorem card_signedTuples15 (X : Nat) :
@@ -187,11 +192,12 @@ theorem abs_mem_signedCell_le_base
     (ν := cellIndex a s)).mp hx i
   simp only [Nat.cast_one] at hi
   by_cases hs : s i
-  · simp [cellIndex, hs] at hi
+  · simp only [cellIndex, if_pos hs, Int.cast_natCast, div_one] at hi
     have ha : (0 : Real) ≤ a i := by positivity
     rw [abs_of_nonneg (ha.trans hi.1.le)]
     exact hi.2
-  · simp [cellIndex, hs] at hi
+  · simp only [cellIndex, if_neg hs, Int.cast_sub, Int.cast_neg,
+      Int.cast_natCast, Int.cast_one, sub_add_cancel, div_one] at hi
     have ha : (0 : Real) ≤ a i := by positivity
     rw [abs_of_nonpos (by linarith [hi.2])]
     linarith [hi.1]
@@ -205,7 +211,7 @@ theorem signedCell_sum_rpow_le
       Real.rpow (((a i).val + 1 : Nat) : Real) (5 : Real) := by
     intro i
     have hi := abs_mem_signedCell_le_base hx i
-    simp [finTupleVal] at hi
+    dsimp only [finTupleVal] at hi
     have hi' : |x i| ≤ (((a i).val + 1 : Nat) : Real) := by
       exact_mod_cast hi
     exact Real.rpow_le_rpow (abs_nonneg _) hi' (by positivity)

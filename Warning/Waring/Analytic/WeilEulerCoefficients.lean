@@ -267,6 +267,7 @@ theorem coeff_finiteEulerProduct_eq_sum_monic
   rw [monicFactorProduct_factorization]
   rfl
 
+omit [DecidableEq K] in
 /-- For the formal-root local weights, the coefficient expansion is the sum
 of formal-root weights over monic polynomials of the requested degree. -/
 theorem coeff_finiteEulerProduct_formalRootWeight_eq_sum_monic
@@ -277,12 +278,14 @@ theorem coeff_finiteEulerProduct_formalRootWeight_eq_sum_monic
             (formalRootWeight character b P.poly)) =
       ∑ F : {F : K[X] // F.Monic ∧ F.natDegree = n},
         formalRootWeight character b F.1 := by
+  classical
   rw [coeff_finiteEulerProduct_eq_sum_monic hnN]
   apply Finset.sum_congr rfl
   intro F hF
   rw [multiplicativeFactorWeight_formalRootWeight,
     monicFactorProduct_factorization]
 
+omit [DecidableEq K] in
 /-- All coefficients from the highest phase degree through the Euler cutoff
 vanish.  This is the finite, division-free polynomiality statement used in
 the Artin `L`-function argument. -/

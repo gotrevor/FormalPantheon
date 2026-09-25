@@ -42,7 +42,7 @@ theorem centeredProgressionEndpointMaximum_le_log_sq_add_primitive
           ∑ χ : DirichletCharacter ℂ q,
             inducingPrimitiveCenteredEndpointMaximum x q χ := by
   have hq0 : q ≠ 0 := by omega
-  letI : NeZero q := ⟨hq0⟩
+  let : NeZero q := ⟨hq0⟩
   apply Finset.sup'_le (weightedEndpointRange_nonempty hx)
   intro y hy
   have hyBounds : 2 ≤ y ∧ y ≤ x := Finset.mem_Icc.mp hy
@@ -68,9 +68,9 @@ theorem centeredProgressionEndpointMaximum_le_log_sq_add_primitive
     unfold inducingPrimitiveCenteredEndpointMaximum
       primitiveCenteredEndpointMaximum
     rw [dif_pos hx]
-    simpa using (Finset.le_sup'
+    exact Finset.le_sup'
       (fun z ↦ ‖centeredTwistedChebyshevSum
-        z χ.conductor χ.primitiveCharacter‖) hy)
+        z χ.conductor χ.primitiveCharacter‖) hy
   have hsum :
       (q.totient : ℝ)⁻¹ *
           ∑ χ : DirichletCharacter ℂ q,
@@ -162,7 +162,7 @@ theorem centeredTwistedChebyshevSum_changeLevel_primitive
         (DirichletCharacter.changeLevel hd ψ.1).conductor
         (DirichletCharacter.changeLevel hd ψ.1).primitiveCharacter =
       centeredTwistedChebyshevSum y d ψ.1 := by
-  letI : NeZero q := ⟨by omega⟩
+  let : NeZero q := ⟨by omega⟩
   have hcon :
       (DirichletCharacter.changeLevel hd ψ.1).conductor = d := by
     rw [DirichletCharacter.conductor_changeLevel]

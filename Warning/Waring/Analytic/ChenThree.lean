@@ -308,7 +308,7 @@ theorem completePowerSum_fifth_3125 (a : Nat) (ha : a.Coprime 5) :
 coefficient, as stated separately in Chen's Lemma 3. -/
 theorem completePowerSum_fifth_five (a : Nat) (ha : a.Coprime 5) :
     completePowerSum 5 ((a : Nat) : ZMod 5) = 0 := by
-  letI : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+  let : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   have hpow (x : ZMod 5) : x ^ 5 = x := ZMod.pow_card x
   have haNonzero : ((a : Nat) : ZMod 5) ≠ 0 := by
     rw [ne_eq, ZMod.natCast_eq_zero_iff]

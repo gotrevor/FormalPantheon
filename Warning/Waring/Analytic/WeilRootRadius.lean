@@ -28,7 +28,7 @@ theorem norm_artinLPolynomial_reverse_root_le_sqrt
     (hb : ∀ i : Fin 5, d < i.val + 1 → b i = 0) :
     ∀ z ∈ (artinLPolynomial ZMod.stdAddChar b d).reverse.roots,
       ‖z‖ ≤ Real.sqrt (p : Real) := by
-  letI : NeZero p := ⟨by omega⟩
+  let : NeZero p := ⟨by omega⟩
   have hcharacter :
       (ZMod.stdAddChar : AddChar (ZMod p) Complex) ≠ 1 := by
     intro htrivial
@@ -48,8 +48,8 @@ theorem norm_artinLPolynomial_reverse_root_le_sqrt
     have hmEq : h + 3 = m := by
       dsimp [h]
       omega
-    letI : NeZero (2 * m) := ⟨by omega⟩
-    letI : Fintype (FiniteField.Extension (ZMod p) p (2 * m)) :=
+    let : NeZero (2 * m) := ⟨by omega⟩
+    let : Fintype (FiniteField.Extension (ZMod p) p (2 * m)) :=
       Fintype.ofFinite _
     have hstep := Stepanov.norm_extension_pointPhase_sum_le
       hp hdpos hdp b hd5 hbtop hb h

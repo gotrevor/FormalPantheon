@@ -23,7 +23,7 @@ noncomputable local instance roughModulusAboveDecidableForRawMaxima
 theorem primitiveCharacter_ne_one_of_one_lt
     {d : ℕ} (hd : 1 < d) (ψ : primitiveCharacters d) :
     ψ.1 ≠ (1 : DirichletCharacter ℂ d) := by
-  letI : NeZero d := ⟨by omega⟩
+  let : NeZero d := ⟨by omega⟩
   intro hψ
   have hconductorOne : ψ.1.conductor = 1 :=
     (DirichletCharacter.eq_one_iff_conductor_eq_one).mp hψ

@@ -50,11 +50,9 @@ theorem localEuler_mul_one_sub (z : R) {e : Nat} (he : e ≠ 0) :
   exact hsubst
 
 private theorem derivative_one_sub_C_mul_X_pow (z : R) (e : Nat) :
-    PowerSeries.derivativeFun
+    (PowerSeries.derivative R)
         (1 - PowerSeries.C z * PowerSeries.X ^ e) =
       -PowerSeries.C ((e : R) * z) * PowerSeries.X ^ (e - 1) := by
-  change PowerSeries.derivative R
-      (1 - PowerSeries.C z * PowerSeries.X ^ e) = _
   rw [map_sub, ← map_one (PowerSeries.C (R := R)),
     PowerSeries.derivative_C, Derivation.leibniz,
     PowerSeries.derivative_C, PowerSeries.derivative_pow,
@@ -67,21 +65,21 @@ private theorem derivative_one_sub_C_mul_X_pow (z : R) (e : Nat) :
 /-- The division-free logarithmic derivative identity for a local Euler
 factor: `X L' = e L (L - 1)`. -/
 theorem X_mul_derivativeFun_localEuler (z : R) {e : Nat} (he : e ≠ 0) :
-    PowerSeries.X * PowerSeries.derivativeFun (localEuler e z) =
+    PowerSeries.X * (PowerSeries.derivative R) (localEuler e z) =
       PowerSeries.C (e : R) * localEuler e z * (localEuler e z - 1) := by
   let L : PowerSeries R := localEuler e z
   let Q : PowerSeries R :=
     1 - PowerSeries.C z * PowerSeries.X ^ e
   have hInv : L * Q = 1 := localEuler_mul_one_sub z he
   have hDer :
-      L * PowerSeries.derivativeFun Q +
-          Q * PowerSeries.derivativeFun L = 0 := by
-    have h := congrArg PowerSeries.derivativeFun hInv
-    rw [PowerSeries.derivativeFun_mul,
-      PowerSeries.derivativeFun_one] at h
+      L * (PowerSeries.derivative R) Q +
+          Q * (PowerSeries.derivative R) L = 0 := by
+    have h := congrArg (PowerSeries.derivative R) hInv
+    rw [Derivation.leibniz,
+      PowerSeries.derivative_one] at h
     simpa only [smul_eq_mul, add_comm] using h
   have hQDer :
-      PowerSeries.derivativeFun Q =
+      (PowerSeries.derivative R) Q =
         -PowerSeries.C ((e : R) * z) *
           PowerSeries.X ^ (e - 1) :=
     derivative_one_sub_C_mul_X_pow z e
@@ -99,7 +97,7 @@ theorem X_mul_derivativeFun_localEuler (z : R) {e : Nat} (he : e ≠ 0) :
   rw [map_natCast]
   linear_combination
     (PowerSeries.X * L) * hDer -
-      (PowerSeries.X * PowerSeries.derivativeFun L +
+      (PowerSeries.X * (PowerSeries.derivative R) L +
         (e : PowerSeries R) * L) * hInv +
       ((e : PowerSeries R) * PowerSeries.C z * L ^ 2) * hPow
 

@@ -38,7 +38,7 @@ theorem norm_fifthPowerExponentialSum_le_of_mem_chenTenMinorArcs
     hqLower, hqUpper, halphaEq, hepsilon⟩ :=
     exists_reducedDirichletApproximation_of_mem_chenTenMinorArcs
       hPpos halpha
-  letI : NeZero q := ⟨Nat.ne_of_gt hqPos⟩
+  let : NeZero q := ⟨Nat.ne_of_gt hqPos⟩
   by_cases hqCut :
       (q : Real) ≤ (P : Real) ^ (26 / 25 : Real)
   · have hsmallRaw :=

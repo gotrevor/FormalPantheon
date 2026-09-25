@@ -51,7 +51,7 @@ theorem vaughanTwistedSumTwoEndpointMaximum_level_one_lt_endpoint_mul_log_sq
       (x : ℝ) * (Real.log ((x : ℝ) * V)) ^ 2 := by
   unfold vaughanTwistedSumTwoEndpointMaximum
   rw [dif_pos (by omega)]
-  rw [Finset.sup'_lt_iff]
+  apply (Finset.sup'_lt_iff _).2
   intro y hy
   exact norm_vaughanTwistedSumTwo_level_one_lt_endpoint_mul_log_sq
     hx hV (Finset.mem_Icc.mp hy).2 chi
@@ -69,7 +69,7 @@ theorem vaughanTwistedSumTwoEndpointMaximum_lt_sqrt_mul_cutoff_mul_log_sq
         (Real.log ((x : ℝ) * V)) ^ 2 := by
   unfold vaughanTwistedSumTwoEndpointMaximum
   rw [dif_pos (by omega)]
-  rw [Finset.sup'_lt_iff]
+  apply (Finset.sup'_lt_iff _).2
   intro y hy
   exact norm_vaughanTwistedSumTwo_lt_sqrt_mul_cutoff_mul_log_sq
     hx hV (Finset.mem_Icc.mp hy).2 hq hqQ hQsqrt chi hchi

@@ -227,7 +227,7 @@ private theorem cast_ncard_localBadOrdinates_le
           nlinarith [mul_le_mul hAZreal hlog hlogNonneg
             (by positivity : (0 : ℝ) ≤ A)]
     · let d := chi.conductor
-      letI : NeZero d := ⟨chi.conductor_ne_zero⟩
+      let : NeZero d := ⟨chi.conductor_ne_zero⟩
       have hdpos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
       have hdne : d ≠ 1 := by
         intro hd

@@ -20,7 +20,7 @@ theorem norm_dirichletCharacterIntervalSum_lt_sqrt_mul_log
     (a b : ℕ) :
     ‖dirichletCharacterIntervalSum a b q chi‖ <
       Real.sqrt (q : ℝ) * Real.log (q : ℝ) := by
-  letI : NeZero q := ⟨Nat.ne_zero_of_lt hq⟩
+  let : NeZero q := ⟨Nat.ne_zero_of_lt hq⟩
   have hboundPos :
       0 < Real.sqrt (q : ℝ) * Real.log (q : ℝ) := by
     exact mul_pos (Real.sqrt_pos.2 (by exact_mod_cast Nat.zero_lt_of_lt hq))
@@ -74,7 +74,7 @@ theorem norm_vaughanTwistedSumTwo_lt_sqrt_mul_cutoff_mul_log_sq
     ‖vaughanTwistedSumTwo V y q chi‖ <
       Real.sqrt (q : ℝ) * V *
         (Real.log ((x : ℝ) * V)) ^ 2 := by
-  letI : NeZero q := ⟨Nat.ne_zero_of_lt hq⟩
+  let : NeZero q := ⟨Nat.ne_zero_of_lt hq⟩
   have hqpos : (0 : ℝ) < q := by
     exact_mod_cast Nat.zero_lt_of_lt hq
   have hsqrtq : 0 < Real.sqrt (q : ℝ) := Real.sqrt_pos.2 hqpos
