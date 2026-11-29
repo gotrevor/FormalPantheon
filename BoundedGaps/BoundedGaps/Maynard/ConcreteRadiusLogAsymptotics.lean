@@ -59,7 +59,7 @@ theorem tendsto_log_engelsmaMaynardRadius_div_log_sub
       have hlogFloor : Real.log (Real.rpow X alpha / 2) ≤
           Real.log (engelsmaMaynardRadius alpha N) := by
         exact Real.strictMonoOn_log.monotoneOn
-          (div_pos (Real.rpow_pos_of_pos hXpos alpha) (by norm_num))
+          (div_pos (Real.rpow_pos_of_pos hXpos alpha) (by norm_num : (0 : ℝ) < 2))
           hfloorPos hfloor
       have hlogUpper : Real.log (engelsmaMaynardRadius alpha N) ≤
           alpha * Real.log X := by

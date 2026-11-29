@@ -92,6 +92,11 @@ theorem engelsmaSmallKCandidateNormalizedAsymptotics_of_main_and_envelopes
       (sub_pos.mpr hdeltaTheta) hS1Envelope)
     hS2Main hS2Error
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem boundedGapsStatement_of_bombieriVinogradov_and_concrete_normalized_asymptotics
     (hBV : bombieriVinogradov)
     (hAsymptotics : ∀ theta delta : ℝ,

@@ -119,6 +119,11 @@ theorem tendsto_engelsmaMaynardS2TauErrorEnvelope_div_scale
         rw [pow_add]]
       ring
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem tendsto_engelsmaMaynardS2Error_zero_of_primeLevel
     {theta delta : ℝ} (htheta : 0 < theta) (hthetaHalf : theta < 1 / 2)
     (hdelta : 0 < delta) (hdeltaTheta : delta < theta / 2)

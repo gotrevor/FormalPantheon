@@ -63,6 +63,11 @@ theorem exists_large_mesh_eventually_innerGridShell_quadratic_oscillation
   have hout := hcontrol _ hlogCube _ hlowerCube hdist
   simpa [Real.dist_eq] using hout
 
+-- v4.36 port: mathlib's `Real` arithmetic is now `@[no_expose] private def`s (no longer
+-- `irreducible_def`), so in this non-`module` file `whnf` on real goals unfolds them
+-- structurally and the elaboration of this long proof exceeds 200000 heartbeats;
+-- proof text unchanged.
+set_option maxHeartbeats 800000 in
 set_option maxRecDepth 10000 in
 theorem tendsto_normalizedEngelsmaIndependentQuadraticNatural
     {alpha : ℝ} (halpha : 0 < alpha) (b c : ℕ) :

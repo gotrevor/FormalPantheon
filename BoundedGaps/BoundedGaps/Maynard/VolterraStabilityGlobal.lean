@@ -48,8 +48,7 @@ theorem abstractVolterra_stability_all
       simpa [N] using (Nat.le_ceil (Real.exp (2 * F)))
     have hNpos : (0 : ℝ) < N := (Real.exp_pos _).trans_le hNlower
     have hNlarge : 2 * F ≤ Real.log N := by
-      have hlog := Real.strictMonoOn_log.monotoneOn
-        (Real.exp_pos _) hNpos hNlower
+      have hlog := Real.log_le_log (Real.exp_pos _) hNlower
       simpa using hlog
     have hNupper : Real.log N ≤ 2 * F + Real.log 2 := by
       have hexpOne : (1 : ℝ) ≤ Real.exp (2 * F) := by
@@ -59,8 +58,7 @@ theorem abstractVolterra_stability_all
         simpa [N] using Nat.ceil_lt_add_one (Real.exp_pos (2 * F)).le
       have hNtwo : (N : ℝ) ≤ 2 * Real.exp (2 * F) := by
         linarith
-      have hlog := Real.strictMonoOn_log.monotoneOn hNpos
-        (mul_pos (by norm_num) (Real.exp_pos _)) hNtwo
+      have hlog := Real.log_le_log hNpos hNtwo
       rw [Real.log_mul (by norm_num : (2 : ℝ) ≠ 0)
         (Real.exp_ne_zero _), Real.log_exp] at hlog
       linarith

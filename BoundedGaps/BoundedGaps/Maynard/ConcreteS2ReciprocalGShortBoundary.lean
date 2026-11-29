@@ -394,7 +394,7 @@ theorem tendsto_normalizedEngelsmaS2CoordinateFiberShortSquareDiagonal_zero
       Fintype.card (engelsmaOffFaceFinset m)
   have hQ : 0 < Q := by
     dsimp [Q]
-    positivity
+    exact hscale
   have hdiag := abs_engelsmaS2CoordinateFiberShortSquareDiagonal_le_reciprocalGMass
     R D m
   change |engelsmaS2CoordinateFiberShortSquareDiagonal R D m / Q| ≤

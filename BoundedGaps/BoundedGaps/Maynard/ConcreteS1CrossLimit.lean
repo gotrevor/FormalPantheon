@@ -35,8 +35,7 @@ theorem log_natCast_le_two_mul_log_sub
   have hMpos : (0 : ℝ) < (N - 1 : ℕ) := by positivity
   have hlogMono : Real.log (N : ℝ) ≤
       Real.log ((2 : ℝ) * (N - 1 : ℕ)) := by
-    apply Real.strictMonoOn_log.monotoneOn hNpos
-      (mul_pos (by norm_num) hMpos)
+    apply Real.log_le_log hNpos
     exact_mod_cast hNle
   have hlogTwo : Real.log 2 ≤ Real.log ((N - 1 : ℕ) : ℝ) := by
     apply Real.strictMonoOn_log.monotoneOn (by norm_num) hMpos
@@ -89,6 +88,11 @@ theorem tendsto_shifted_tripleLogCutoff :
   obtain ⟨M₀, hM₀⟩ := exists_tripleLogCutoff_ge K
   exact ⟨M₀ + 1, fun N hN => hM₀ (N - 1) (by omega)⟩
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem eventually_abs_normalized_engelsmaS1Cross_le
     {alpha : ℝ} (halpha : 0 < alpha) :
     ∀ᶠ N : ℕ in atTop,

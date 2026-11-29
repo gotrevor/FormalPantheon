@@ -236,6 +236,11 @@ theorem innerGridQuadraticCellSum_sub_stepSum_le
           rw [Finset.mul_sum]
     _ = _ := by rw [Finset.mul_sum]
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem eventually_engelsmaNaturalQuadraticScale_pos
     {alpha : ℝ} (halpha : 0 < alpha) :
     ∀ᶠ N : ℕ in atTop, 0 < engelsmaNaturalQuadraticScale alpha N := by

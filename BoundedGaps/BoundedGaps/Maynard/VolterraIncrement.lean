@@ -36,7 +36,7 @@ theorem log_increment_le_log_two {n : ℕ} (hn : 0 < n) :
     rw [← Real.log_div hsuccR.ne' hnR.ne']
   rw [hratio]
   apply Real.strictMonoOn_log.monotoneOn
-  · exact div_pos (by positivity) hnR
+  · exact Set.mem_Ioi.mpr (div_pos (by positivity) hnR)
   · norm_num
   · have hnat : n + 1 ≤ 2 * n := by omega
     have hreal : ((n + 1 : ℕ) : ℝ) ≤ 2 * n := by exact_mod_cast hnat
