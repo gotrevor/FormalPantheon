@@ -60,8 +60,8 @@ private theorem tendsto_reciprocalPrefix_of_abelIntegral
     norm_num [c, dirichletCharacterIntervalSum]
   have hfDiff : ∀ t ∈ Ici (1 : ℝ), DifferentiableAt ℝ f t := by
     intro t ht
-    exact differentiableAt_id.ofReal_cpow_const
-      (zero_lt_one.trans_le ht).ne' (by norm_num)
+    exact differentiableAt_id.ofReal_cpow_const _
+      (zero_lt_one.trans_le ht).ne'
   have hfInt : LocallyIntegrableOn (deriv f) (Ici (1 : ℝ)) := by
     exact (Iff.mpr integrableOn_Ici_iff_integrableOn_Ioi
       (integrableOn_Ioi_deriv_ofReal_cpow zero_lt_one
@@ -97,7 +97,7 @@ private theorem tendsto_reciprocalPrefix_of_abelIntegral
     have hderiv : ‖deriv f t‖ = t ^ (-2 : ℝ) := by
       rw [show deriv f t =
           deriv (fun u : ℝ ↦ (u : ℂ) ^ (-(1 : ℂ))) t by rfl,
-        deriv_ofReal_cpow_const ht0.ne' (by norm_num), norm_mul,
+        deriv_ofReal_cpow_const _ ht0.ne', norm_mul,
         norm_neg, norm_one, one_mul,
         Complex.norm_cpow_eq_rpow_re_of_pos ht0]
       norm_num
@@ -131,7 +131,7 @@ private theorem tendsto_reciprocalPrefix_of_abelIntegral
     change -(deriv f t * ∑ k ∈ Finset.Icc 0 ⌊t⌋₊, c k) = _
     rw [show deriv f t =
         deriv (fun u : ℝ ↦ (u : ℂ) ^ (-(1 : ℂ))) t by rfl,
-      deriv_ofReal_cpow_const (zero_lt_one.trans ht).ne' (by norm_num),
+      deriv_ofReal_cpow_const _ (zero_lt_one.trans ht).ne',
       hCumulative]
     ring_nf
   rw [← hright]

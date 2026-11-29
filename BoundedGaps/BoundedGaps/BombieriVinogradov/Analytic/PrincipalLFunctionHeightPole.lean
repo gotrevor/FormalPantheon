@@ -114,7 +114,8 @@ private lemma norm_logDeriv_principalEulerProduct_le_log
     ‖logDeriv (principalEulerProduct q) s‖ ≤ Real.log q := by
   change ‖logDeriv (fun z : ℂ =>
     ∏ p ∈ q.primeFactors, (1 - (p : ℂ) ^ (-z))) s‖ ≤ _
-  rw [logDeriv_prod]
+  rw [← Finset.prod_fn q.primeFactors (fun (p : ℕ) (z : ℂ) => 1 - (p : ℂ) ^ (-z)),
+    logDeriv_prod]
   · calc
       ‖∑ p ∈ q.primeFactors,
           logDeriv (fun z : ℂ => 1 - (p : ℂ) ^ (-z)) s‖ ≤

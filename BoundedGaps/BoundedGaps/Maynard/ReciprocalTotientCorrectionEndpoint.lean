@@ -224,7 +224,7 @@ private theorem correction_tail_one_add_log_le (W Q : ℕ) :
         -(∑' d : Sc, reciprocalTotientCorrectionAF W d) := by
     rw [hsumIoc]
     linarith [hsplit, tsum_reciprocalTotientCorrectionAF_eq_one W]
-  have hAbsComp := (summable_abs_reciprocalTotientCorrectionAF W).subtype Sc
+  have hAbsComp := (summable_abs_reciprocalTotientCorrectionAF W).subtype (· ∈ Sc)
   have hNormComp : Summable (fun d : Sc =>
       ‖reciprocalTotientCorrectionAF W (d : ℕ)‖) :=
     hAbsComp.congr (fun d => by simp [Real.norm_eq_abs])
@@ -237,7 +237,7 @@ private theorem correction_tail_one_add_log_le (W Q : ℕ) :
     convert hA.add hL using 1
     ext n
     ring
-  have hComp := hFull.subtype Sc
+  have hComp := hFull.subtype (· ∈ Sc)
   have hCompBound :
       (∑' d : Sc, |reciprocalTotientCorrectionAF W d| *
         (1 + Real.log d)) ≤

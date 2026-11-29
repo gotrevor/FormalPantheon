@@ -132,6 +132,11 @@ theorem abs_engelsmaMaynardCoefficient_le_on_support
         (mul_le_mul_of_nonneg_right (by exact_mod_cast hprod.le)
           (Nat.cast_nonneg _)) smallKCandidateBound_nonneg
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem exists_engelsmaSmallKCandidate_alpha_of_bombieriVinogradov
     (hBV : bombieriVinogradov) :
     ∃ alpha : ℝ, 0 < alpha ∧
@@ -142,6 +147,11 @@ theorem exists_engelsmaSmallKCandidate_alpha_of_bombieriVinogradov
     exists_smallKCandidate_level_delta_with_positive_mainTerm hBV
   exact ⟨theta / 2 - delta, sub_pos.mpr hdeltaTheta, hmain⟩
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem boundedGapsStatement_of_engelsmaSmallKCandidate_normalized_asymptotics
     {alpha : ℝ} (R W v : ℕ → ℕ) (scale : ℕ → ℝ)
     (hmargin :
@@ -165,6 +175,11 @@ theorem boundedGapsStatement_of_engelsmaSmallKCandidate_normalized_asymptotics
     (J := alpha * (∑ m : Fin 105, maynardJ 105 m smallKCandidate))
     R W v engelsmaSmallKCandidate scale hmargin hscale hS1 hS2
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem boundedGapsStatement_of_engelsmaSmallKCandidate_concrete_normalized_asymptotics
     {alpha : ℝ} (halpha : 0 < alpha)
     (hmargin :

@@ -78,6 +78,11 @@ theorem eventually_engelsmaMaynardS2_eq_main_add_error
     hD hRN]
   rfl
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem tendsto_engelsmaMaynardS2_of_main_error
     {theta delta I : ℝ} (hthetaHalf : theta < 1 / 2)
     (hdelta : 0 < delta) (hdeltaTheta : delta < theta / 2)

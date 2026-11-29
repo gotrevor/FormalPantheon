@@ -193,8 +193,7 @@ theorem tendsto_engelsmaMaynardS1ExplicitEnvelope
       have hninv : (N : ℝ)⁻¹ = Real.rpow (N : ℝ) (-1) := by
         calc
           (N : ℝ)⁻¹ = (Real.rpow (N : ℝ) 1)⁻¹ := by
-            congr 1
-            exact (Real.rpow_one (N : ℝ)).symm
+            rw [show Real.rpow (N : ℝ) 1 = (N : ℝ) from Real.rpow_one (N : ℝ)]
           _ = Real.rpow (N : ℝ) (-1) :=
             (Real.rpow_neg hNpos.le 1).symm
       simp only [div_eq_mul_inv, hlowinv, hninv]

@@ -35,7 +35,7 @@ theorem norm_goldfeldMellinContinuationData_Phi_ofReal_le_two_div
   have htruncate :
       (∫ y in Ioi (0 : ℝ), f y) = ∫ y in Ioc (0 : ℝ) 2, f y := by
     apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
-      (fun _ hy => hy.1)
+      Ioc_subset_Ioi_self
     intro y hy
     have hyTwo : 2 ≤ y := by
       exact (lt_of_not_ge fun hyLe => hy.2 ⟨hy.1, hyLe⟩).le

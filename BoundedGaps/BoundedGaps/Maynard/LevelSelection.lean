@@ -36,6 +36,9 @@ theorem exists_usable_level_of_bombieriVinogradov
     nlinarith
   exact ⟨θ, hθpos, hθlt, hlevel, hthreshold⟩
 
+-- v4.36 port: tactics here now whnf-unroll the `∑ m : Fin 105, …` sum (~106 `Real.add`
+-- steps), exceeding the default `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem exists_smallKCandidate_level_with_positive_mainTerm
     (hBV : bombieriVinogradov) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 / 2 ∧ hasPrimeLevel θ ∧
@@ -71,6 +74,9 @@ theorem exists_smallKCandidate_level_with_positive_mainTerm
   rw [hnum]
   nlinarith [mul_pos (sub_pos.mpr hthreshold) hI]
 
+-- v4.36 port: tactics here now whnf-unroll the `∑ m : Fin 105, …` sum (~106 `Real.add`
+-- steps), exceeding the default `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem exists_smallKCandidate_level_delta_with_positive_mainTerm
     (hBV : bombieriVinogradov) :
     ∃ θ δ : ℝ, 0 < θ ∧ θ < 1 / 2 ∧ hasPrimeLevel θ ∧

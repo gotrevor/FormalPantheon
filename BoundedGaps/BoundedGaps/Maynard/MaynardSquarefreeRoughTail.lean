@@ -152,7 +152,7 @@ theorem eulerProduct_sub_one_le_sum_mul
   apply Finset.sum_le_sum
   intro p hp
   apply mul_le_mul_of_nonneg_left _ (hf p)
-  apply Finset.prod_le_prod_of_subset_of_one_le
+  apply Finset.prod_le_prod_of_subset_of_one_le₀
     (Finset.filter_subset _ _)
   · intro q hq
     exact add_nonneg zero_le_one (hf q)

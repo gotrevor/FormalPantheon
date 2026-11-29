@@ -134,7 +134,7 @@ theorem eventually_log_engelsmaMaynardRadius_ge_half
     (div_pos hxPos (by norm_num)).trans_le hfloor
   have hlogFloor : Real.log (x / 2) ≤ Real.log (⌊x⌋₊ : ℝ) := by
     exact Real.strictMonoOn_log.monotoneOn
-      (by exact div_pos hxPos (by norm_num)) hfloorPos hfloor
+      (show x / 2 ∈ Set.Ioi 0 from div_pos hxPos (by norm_num : (0 : ℝ) < 2)) hfloorPos hfloor
   have hlogx : Real.log x =
       alpha * Real.log ((N - 1 : ℕ) : ℝ) := by
     unfold x

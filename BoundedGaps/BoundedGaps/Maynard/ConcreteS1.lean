@@ -67,6 +67,11 @@ theorem eventually_engelsmaMaynardS1_eq_main_add_error (alpha : ℝ) :
       engelsmaSmallKCandidate N)
     (v := engelsmaPreSieveResidue N) (N := N) hD hcoverage
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem tendsto_engelsmaMaynardS1_of_main_error
     {alpha I : ℝ} (halpha : 0 < alpha)
     (hmain : Tendsto
@@ -202,6 +207,11 @@ theorem abs_engelsmaMaynardS1Error_le_explicit_log_envelope
   exact (abs_engelsmaMaynardS1Error_le_log_envelope N).trans
     (mul_le_mul_of_nonneg_right hcardpow (sq_nonneg _))
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem tendsto_engelsmaMaynardS1Error_zero_of_envelope
     {alpha : ℝ} (halpha : 0 < alpha) (L : ℕ → ℝ)
     (hL : ∀ N, 0 ≤ L N)

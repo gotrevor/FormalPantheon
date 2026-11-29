@@ -23,7 +23,7 @@ theorem sum_sq_vaughanFourthCoefficient_prefix_le
       (vaughanFourthCoefficient V n) ^ 2) ≤
       (4 / 3 : ℝ) * (X : ℝ) * (Real.log V + 3) ^ 2 := by
   induction X using Nat.strong_induction_on with
-  | h X ih =>
+  | ind X ih =>
       by_cases hXZero : X = 0
       · subst X
         simp

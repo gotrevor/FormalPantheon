@@ -2,6 +2,7 @@ import BoundedGaps.BombieriVinogradov.Analytic.PrimitiveFunctionalEquation
 import BoundedGaps.BombieriVinogradov.Analytic.PrimitiveLFunctionCentralStrip
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.Analysis.Analytic.Order
 
 /-!
 # Primitive Dirichlet zeros in the shallow left strip

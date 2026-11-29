@@ -86,7 +86,7 @@ private theorem maynardS2OuterCorrection_tail_one_add_log_le
         -(∑' d : Sc, c d) := by
     rw [hsumIoc]
     linarith [hsplit, htotal]
-  have hAbsComp := (summable_abs_maynardS2OuterCorrectionAF W).subtype Sc
+  have hAbsComp := (summable_abs_maynardS2OuterCorrectionAF W).subtype (· ∈ Sc)
   have hNormComp : Summable (fun d : Sc => ‖c (d : ℕ)‖) :=
     hAbsComp.congr (fun d => by simp [c, Real.norm_eq_abs])
   have hcompNorm := norm_tsum_le_tsum_norm
@@ -99,7 +99,7 @@ private theorem maynardS2OuterCorrection_tail_one_add_log_le
     ext n
     simp only [c]
     ring
-  have hComp := hFull.subtype Sc
+  have hComp := hFull.subtype (· ∈ Sc)
   have hCompBound :
       (∑' d : Sc, |c d| * (1 + Real.log d)) ≤
         Real.exp 16 + 8 * maynardS2OuterCorrectionQuarterConstant := by

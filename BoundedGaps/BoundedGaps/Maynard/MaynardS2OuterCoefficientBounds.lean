@@ -32,7 +32,7 @@ theorem maynardS2OuterScalarWeight_prime_nonneg
     unfold maynardS2OuterScalarWeight
     rw [maynardS2G_prime hp, Nat.totient_prime hp,
       Nat.cast_sub hp2le, Nat.cast_sub hp.one_le]
-    positivity
+    exact div_nonneg (sq_nonneg _) (mul_nonneg (by push_cast; linarith) (by positivity))
 
 theorem maynardS2OuterScalarWeight_prime_le_one
     {p : ℕ} (hp : p.Prime) :

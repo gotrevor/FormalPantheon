@@ -27,6 +27,11 @@ theorem engelsmaMaynardModulus_le_rpow
   exact hNshift.trans
     (Real.rpow_le_rpow (by positivity) hle (le_of_lt heps))
 
+-- v4.36 port: mathlib's `Real.add`/`Real.mul`/`Real.lt` are now `@[no_expose] private def`s
+-- (no longer `irreducible_def`), so in this non-`module` file default-transparency `whnf`
+-- unrolls the `Fin 105` sums / `^ 105` powers structurally and exceeds the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem engelsmaMaynardScale_ge_rpow
     {alpha eps : ℝ} (halpha : 0 < alpha) (heps : 0 < eps) :
     ∀ᶠ N : ℕ in atTop,

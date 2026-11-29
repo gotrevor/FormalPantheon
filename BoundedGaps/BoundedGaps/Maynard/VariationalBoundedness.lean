@@ -105,7 +105,8 @@ theorem maynardRatio_le (F : (Fin 105 → ℝ) → ℝ)
 theorem maynardRatioSet_105_bddAbove : BddAbove (maynardRatioSet 105) := by
   refine ⟨105, ?_⟩
   intro r hr
-  rcases hr with ⟨F, hF, hI, rfl⟩
+  rcases hr with ⟨F, hF, hI, hrF⟩
+  rw [hrF]
   exact maynardRatio_le F hF hI
 
 end

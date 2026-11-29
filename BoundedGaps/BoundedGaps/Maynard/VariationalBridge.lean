@@ -137,7 +137,7 @@ theorem maynardI_eq_simplex_polynomial_square :
     (∫ t in maynardCube 105, smallKCandidate t ^ 2) =
         ∫ t in maynardSimplex 105, smallKCandidate t ^ 2 := by
       apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-        (maynardCube_measurable 105) (fun t ht => ht.1)
+        (maynardCube_measurable 105) (fun t (ht : t ∈ maynardSimplex 105) => ht.1)
       intro t ht
       rw [smallKCandidate_simplexSupported t ht.2]
       simp

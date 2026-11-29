@@ -49,6 +49,10 @@ theorem engelsmaPreSieveResidue_coprime (N : ℕ)
       (engelsmaMaynardModulus N) :=
   (engelsmaPreSieveResidue_spec N).2 h hh
 
+-- v4.36 port: unifying the `maynardSieveScale 105 …` goal now whnf-unrolls the
+-- `x ^ 105` powers (`npowRec`, ~130 `Real.mul` steps), exceeding the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem eventually_engelsmaMaynardScale_pos
     {alpha : ℝ} (halpha : 0 < alpha) :
     ∀ᶠ N : ℕ in atTop, 0 < engelsmaMaynardScale alpha N := by

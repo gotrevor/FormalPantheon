@@ -69,7 +69,7 @@ theorem logarithmicAbelMain_normalizedLog_to_eq
   have hQreal : (1 : ℝ) < Q := by exact_mod_cast hQ
   have hqCont : ContinuousOn (fun t : ℝ => Real.log t / Real.log R)
       (Set.Icc (1 : ℝ) Q) := by
-    apply (continuousOn_id.log fun x hx => (zero_lt_one.trans_le hx.1).ne').div_const
+    apply (continuousOn_id.log fun x (hx : x ∈ Set.Icc (1 : ℝ) Q) => (zero_lt_one.trans_le hx.1).ne').div_const
   have hf : ContinuousOn f (Set.Icc (1 : ℝ) Q) := hG.continuousOn.comp
     hqCont (fun x hx => Set.mem_univ _)
   have hfDeriv' : ∀ x ∈ Set.Icc (1 : ℝ) Q,

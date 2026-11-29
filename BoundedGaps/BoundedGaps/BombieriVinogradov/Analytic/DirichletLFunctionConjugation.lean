@@ -72,8 +72,8 @@ theorem LFunction_inv_conj
       fun z : ℂ => conj (DirichletCharacter.LFunction chi (conj z)) :=
     hinvAnalytic.eq_of_eventuallyEq hconjAnalytic <|
       eventuallyEq_of_mem
-        ((isOpen_lt continuous_const continuous_re).mem_nhds
-          (by norm_num : (1 : ℝ) < ((2 : ℂ).re))) heq
+        ((isOpen_lt (show Continuous fun _ : ℂ => (1 : ℝ) from continuous_const) continuous_re).mem_nhds
+          (show (2 : ℂ) ∈ {b : ℂ | 1 < b.re} by norm_num)) heq
   simpa using congrFun hfun (conj s)
 
 /-- A square-principal nonprincipal character has a real-coefficient
