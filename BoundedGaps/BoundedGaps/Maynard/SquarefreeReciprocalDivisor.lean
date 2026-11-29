@@ -60,7 +60,7 @@ theorem prod_one_add_primeReciprocal_le_exp (W : ℕ) :
   calc
     (∏ p ∈ W.primeFactors, (1 + (1 : ℝ) / p)) ≤
         ∏ p ∈ W.primeFactors, Real.exp ((1 : ℝ) / p) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         positivity
       · intro p hp

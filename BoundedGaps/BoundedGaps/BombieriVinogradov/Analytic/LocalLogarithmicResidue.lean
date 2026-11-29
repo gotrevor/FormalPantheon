@@ -31,7 +31,8 @@ private theorem logDeriv_sub_pow_mul
     (hz : z ≠ rho) (hg0 : g z ≠ 0) (hg : DifferentiableAt ℂ g z) :
     logDeriv (fun w : ℂ => (w - rho) ^ m * g w) z =
       (m : ℂ) / (z - rho) + logDeriv g z := by
-  rw [logDeriv_mul (f := fun w : ℂ => (w - rho) ^ m) (g := g) z
+  rw [show (fun w : ℂ => (w - rho) ^ m * g w) = (fun w : ℂ => (w - rho) ^ m) * g from rfl,
+    logDeriv_mul (f := fun w : ℂ => (w - rho) ^ m) (g := g) z
     (pow_ne_zero m (sub_ne_zero.mpr hz)) hg0 (by fun_prop) hg]
   rw [show (fun w : ℂ => (w - rho) ^ m) =
     Function.comp (fun w => w ^ m) (fun w => w - rho) by rfl]

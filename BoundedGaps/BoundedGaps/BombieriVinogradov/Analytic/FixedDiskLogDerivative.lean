@@ -216,7 +216,7 @@ private theorem norm_selectedZeroProduct_center_le_sphere
     ‖∏ᶠ rho : ℂ, (w - rho) ^ D rho‖
   rw [finprod_eq_prod_of_mulSupport_subset _ (hmul c),
     finprod_eq_prod_of_mulSupport_subset _ (hmul w), norm_prod, norm_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro rho hrho
     exact norm_nonneg _
   · intro rho hrho
@@ -409,7 +409,9 @@ private theorem logDeriv_factorizedRational_eq_finsum
   rw [finprod_eq_prod_of_mulSupport_subset _ hmul]
   have hprod : (∏ rho ∈ hD.toFinset, (fun z : ℂ => z - rho) ^ D rho) =
       fun z => ∏ rho ∈ hD.toFinset, (z - rho) ^ D rho := by ext z; simp
-  rw [hprod, logDeriv_prod]
+  rw [hprod, show (fun z : ℂ => ∏ rho ∈ hD.toFinset, (z - rho) ^ D rho) =
+      ∏ rho ∈ hD.toFinset, (fun z : ℂ => (z - rho) ^ D rho) by
+    ext z; simp [Finset.prod_apply], logDeriv_prod]
   · rw [finsum_eq_sum_of_support_subset]
     · apply Finset.sum_congr rfl
       intro rho _
@@ -458,7 +460,8 @@ private theorem logDeriv_selectedRegularFactor_eq_sub_finsum
       fun z => f z / selectedZeroProduct f c R z := by
     funext z
     simp [selectedRawFactor, div_eq_mul_inv, mul_comm]
-  rw [hrawfun, logDeriv_div s hfs hPs (hf s hs_outer).differentiableAt
+  rw [show selectedRawFactor f c R = f / selectedZeroProduct f c R from hrawfun,
+    logDeriv_div s hfs hPs (hf s hs_outer).differentiableAt
     hPa.differentiableAt]
   rw [selectedZeroProduct, logDeriv_factorizedRational_eq_finsum
     (selectedDivisor_support_finite f c R) hDs]

@@ -129,7 +129,7 @@ theorem finsum_divisor_inducingEulerProduct_radiusThree_le
     rw [Finset.prod_mul_distrib]
   have hM : 1 ≤ M := by
     rw [hM_eq]
-    apply Finset.one_le_prod
+    apply Finset.one_le_prod₀
     intro p hp
     have hpPrime := Nat.prime_of_mem_primeFactors hp
     have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hpPrime.two_le
@@ -153,7 +153,7 @@ theorem finsum_divisor_inducingEulerProduct_radiusThree_le
     intro z hz
     rw [hM_eq]
     simp only [inducingEulerProduct, norm_prod]
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro p hp
       exact norm_nonneg _
     · intro p hp

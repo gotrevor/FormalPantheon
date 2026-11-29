@@ -35,7 +35,7 @@ theorem maynardS2OuterSquarefreeAF_le_reciprocalTotientWeight
   have hprod : (∏ p ∈ n.primeFactors,
       maynardS2OuterScalarWeight p) ≤
       ∏ p ∈ n.primeFactors, 1 / (Nat.totient p : ℝ) := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro p hpMem
       exact maynardS2OuterScalarWeight_prime_nonneg
         (Nat.prime_of_mem_primeFactors hpMem)

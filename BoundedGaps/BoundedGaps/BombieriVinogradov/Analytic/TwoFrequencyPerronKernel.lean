@@ -72,8 +72,8 @@ private lemma symmetricPerronIntegrand_add_neg (alpha beta t : ℝ) :
         Real.two_mul_sin_mul_cos _ _
       _ = Real.sin (t * (beta + alpha)) +
           Real.sin (t * (beta - alpha)) := by
-        rw [add_comm]
-        congr 1 <;> ring_nf
+        rw [add_comm, show t * (beta + alpha) = t * beta + t * alpha by ring,
+          show t * (beta - alpha) = t * beta - t * alpha by ring]
   · simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re,
       Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, mul_one,
       add_zero]

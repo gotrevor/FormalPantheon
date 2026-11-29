@@ -194,7 +194,7 @@ private lemma norm_prod_range_eleven_add_le
         ∏ j ∈ Finset.range 11, ‖w + (j : ℂ)‖ :=
       Finset.norm_prod_le _ _
     _ ≤ ∏ _j ∈ Finset.range 11, (6 * (|t| + 2)) := by
-      exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) hfactor
+      exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) hfactor
     _ = (6 * (|t| + 2)) ^ 11 := by simp
     _ = (6 : ℝ) ^ 11 * (|t| + 2) ^ 11 := by ring
 

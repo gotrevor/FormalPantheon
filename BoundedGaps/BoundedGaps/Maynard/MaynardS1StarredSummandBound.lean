@@ -138,7 +138,7 @@ theorem abs_moebiusTupleProduct_le_one
   calc
     (∏ h : H, |(ArithmeticFunction.moebius (r h) : ℝ)|) ≤
         ∏ _h : H, (1 : ℝ) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro h hh
         exact abs_nonneg _
       · intro h hh
@@ -155,7 +155,7 @@ theorem abs_crossMoebiusTupleTerm_le_one
     (∏ x ∈ (offDiagonalPairs H).attach,
         |(ArithmeticFunction.moebius (s x.1 x.2) : ℝ)|) ≤
         ∏ _x ∈ (offDiagonalPairs H).attach, (1 : ℝ) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro x hx
         exact abs_nonneg _
       · intro x hx

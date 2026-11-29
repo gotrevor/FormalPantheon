@@ -53,7 +53,7 @@ lemma cosecantCotangentIdentity_of_separated
     (quotientDiff_ne_zero x hδ hsep hrt)
   have hst0 := sin_pi_mul_ne_zero_of_unitAddCircle_ne_zero (x s - x t)
     (quotientDiff_ne_zero x hδ hsep hst)
-  norm_cast
+  rw [← Complex.ofReal_mul, ← Complex.ofReal_sub, ← Complex.ofReal_mul, Complex.ofReal_inj]
   dsimp [cotangentPiDiff]
   field_simp
   rw [show Real.pi * (x s - x t) =

@@ -30,7 +30,7 @@ theorem norm_inducingEulerProduct_le_sq_of_neg_one_le_re
           ‖1 - chi.primitiveCharacter p * (p : ℂ) ^ (-s)‖ :=
       Finset.norm_prod_le _ _
     _ ≤ ∏ p ∈ q.primeFactors, (p : ℝ) ^ 2 := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         positivity
       · intro p hp

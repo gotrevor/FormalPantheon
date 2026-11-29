@@ -43,7 +43,7 @@ theorem one_le_zetaMul_sq
     (1 : ℂ) ≤ chi.zetaMul (n ^ 2) := by
   rw [chi.isMultiplicative_zetaMul.multiplicative_factorization _
     (pow_ne_zero 2 hn)]
-  refine Finset.one_le_prod fun p hp => ?_
+  refine Finset.one_le_prod₀ fun p hp => ?_
   have hp' : p.Prime := by
     exact Nat.prime_of_mem_primeFactors (by simpa using hp)
   simpa [Nat.factorization_pow] using

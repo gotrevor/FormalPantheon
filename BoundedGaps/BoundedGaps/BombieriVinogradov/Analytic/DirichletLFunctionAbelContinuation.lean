@@ -185,7 +185,7 @@ theorem LFunction_eq_abelIntegral_of_prefixBound
     refine hLeft.eqOn_of_preconnected_of_eventuallyEq hRight hUPre
       (show (2 : ℂ) ∈ U by simp [U]) ?_
     refine eventually_of_mem
-      ((isOpen_lt continuous_const continuous_re).mem_nhds
+      ((isOpen_lt (show Continuous fun _ : ℂ => (1 : ℝ) from continuous_const) continuous_re).mem_nhds
         (show 1 < (2 : ℂ).re by norm_num)) ?_
     intro w hw
     exact LFunction_eq_characterPrefixMellin_of_one_lt_re chi C hprefix hw

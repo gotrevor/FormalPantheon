@@ -160,7 +160,7 @@ private theorem maynardS2OuterCorrection_local_quarter_product_le
         ∑' i : ℕ,
           maynardS2OuterCorrectionQuarterTerm W (p ^ i)) ≤
         ∏ p ∈ N.primesBelow, (1 + 8 / (p : ℝ) ^ (3 / 2 : ℝ)) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         exact tsum_nonneg fun i => by
           unfold maynardS2OuterCorrectionQuarterTerm

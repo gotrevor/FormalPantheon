@@ -53,7 +53,7 @@ theorem abs_maynardCoefficient_le_quotientWeightSum
     calc
       (∏ h : H, |(ArithmeticFunction.moebius (d h) : ℝ) * d h|) ≤
           ∏ h : H, (d h : ℝ) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro h _
           exact abs_nonneg _
         · intro h _

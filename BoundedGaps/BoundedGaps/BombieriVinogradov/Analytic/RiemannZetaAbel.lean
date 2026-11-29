@@ -276,7 +276,7 @@ theorem riemannZeta₁_eq_abelIntegral
       (convex_halfSpace_re_gt 0).isPreconnected
       (show (2 : ℂ) ∈ U by simp [U]) ?_
     refine eventually_of_mem
-      ((isOpen_lt continuous_const continuous_re).mem_nhds
+      ((isOpen_lt (show Continuous fun _ : ℂ => (1 : ℝ) from continuous_const) continuous_re).mem_nhds
         (show 1 < (2 : ℂ).re by norm_num)) ?_
     intro z hz
     have hz1 : z ≠ 1 := by

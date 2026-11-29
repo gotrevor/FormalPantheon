@@ -391,6 +391,10 @@ theorem smallK_candidate_ratio_gt_four_of_functionals
   rw [maynardRatio, hN, hI]
   simpa using hq'
 
+-- v4.36 port: elaborating an application whose binder type is `∑ m : Fin 105, …` now
+-- whnf-unrolls the `Fin.foldr` sum (~106 `Real.add` steps), exceeding the default
+-- `maxRecDepth` 512; proof text unchanged.
+set_option maxRecDepth 1000 in
 theorem maynardM_gt_four_of_smallKCandidate
     (hF : MaynardAdmissible 105 smallKCandidate)
     (hI : 0 < maynardI 105 smallKCandidate)

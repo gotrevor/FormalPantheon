@@ -86,7 +86,7 @@ private theorem abs_mainFiber_le
         have hgDvd : Nat.gcd d e ∣ d := Nat.gcd_dvd_left d e
         have hbCop : Nat.Coprime (e / Nat.gcd d e) d := by
           simpa only [Nat.gcd_comm] using
-            Nat.coprime_div_gcd_of_squarefree heSq hdPos.ne'
+            (Nat.coprime_div_gcd_of_squarefree heSq (n := d))
         have hbPos : 0 < e / Nat.gcd d e :=
           Nat.div_pos (Nat.le_of_dvd hePos (Nat.gcd_dvd_right d e)) hgPos
         have heEq : e = Nat.gcd d e * (e / Nat.gcd d e) :=
@@ -145,7 +145,7 @@ private theorem abs_mainFiber_le
           Nat.div_pos (Nat.le_of_dvd hePos (Nat.gcd_dvd_right d e)) hgPos
         have hbCop : Nat.Coprime (e / Nat.gcd d e) d := by
           simpa only [Nat.gcd_comm] using
-            Nat.coprime_div_gcd_of_squarefree heSq hdPos.ne'
+            (Nat.coprime_div_gcd_of_squarefree heSq (n := d))
         have heEq : e = Nat.gcd d e * (e / Nat.gcd d e) :=
           (Nat.mul_div_cancel' (Nat.gcd_dvd_right d e)).symm
         calc

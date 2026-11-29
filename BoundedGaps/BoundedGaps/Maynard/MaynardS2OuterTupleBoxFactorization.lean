@@ -87,7 +87,7 @@ theorem maynardS2OuterSquarefreeTupleBox_sum_le_prod_mean
       ∏ h : H, maynardS2OuterSquarefreeAF W (u h)) ≤
       ∏ h : H, maynardS2OuterSquarefreeMean W (Q h) := by
   rw [maynardS2OuterSquarefreeTupleBox_sum_eq_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro h hh
     exact Finset.sum_nonneg fun n hn =>
       maynardS2OuterSquarefreeAF_nonneg W n

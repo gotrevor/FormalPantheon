@@ -52,7 +52,7 @@ theorem maynardS2MainFaceArithmeticFactor_mem_Icc
     intro h hh
     exact (maynardS2ScalarArithmeticFactor_mem_Icc
       (hr.coordinate_squarefree h)).1
-  · apply Finset.prod_le_one
+  · apply Finset.prod_le_one₀
     · intro h hh
       exact (maynardS2ScalarArithmeticFactor_mem_Icc
         (hr.coordinate_squarefree h)).1

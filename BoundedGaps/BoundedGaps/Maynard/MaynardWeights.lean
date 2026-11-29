@@ -211,7 +211,7 @@ theorem abs_maynardCoefficient_le_of_bound
           ∏ h : H, |(ArithmeticFunction.moebius (d h) : ℝ) * d h| := by
             rw [Finset.abs_prod]
       _ ≤ ∏ h : H, (d h : ℝ) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro h _
           exact abs_nonneg _
         · intro h _
@@ -245,7 +245,7 @@ theorem abs_maynardCoefficient_le_of_bound
         exact Nat.lt_of_lt_of_le Nat.zero_lt_one
           ((mem_maynardDivisorTupleBox_iff.mp hr) h).1
       have hden : 1 ≤ ∏ h : H, (Nat.totient (r h) : ℝ) := by
-        apply Finset.one_le_prod
+        apply Finset.one_le_prod₀
         intro h _
         have htot : 0 < Nat.totient (r h) := Nat.totient_pos.mpr (hrpos h)
         exact_mod_cast (Nat.succ_le_iff.mpr htot)

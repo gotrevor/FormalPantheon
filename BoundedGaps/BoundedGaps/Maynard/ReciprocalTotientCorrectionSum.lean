@@ -89,7 +89,7 @@ private theorem reciprocalTotientCorrection_local_product_le_exp_sixteen
     (∏ p ∈ N.primesBelow,
         ∑' i : ℕ, |reciprocalTotientCorrectionAF W (p ^ i)|) ≤
         ∏ p ∈ N.primesBelow, (1 + 2 * primeTotientSquareWeight p) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         exact tsum_nonneg fun _ => abs_nonneg _
       · intro p hp

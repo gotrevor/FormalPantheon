@@ -2,6 +2,7 @@ import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.Meromorphic.Basic
 
 /-!
 # Goldfeld's smooth plateau and Mellin boundary

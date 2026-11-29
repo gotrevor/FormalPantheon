@@ -237,7 +237,7 @@ theorem abs_maynardCoefficient_le_log_envelope
       |∏ h : H, (ArithmeticFunction.moebius (d h) : ℝ) * d h| ≤
           ∏ h : H, (d h : ℝ) := by
         rw [Finset.abs_prod]
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro h _
           exact abs_nonneg _
         · intro h _
@@ -315,7 +315,7 @@ theorem abs_maynardCoefficient_le_log_envelope
             simp only [abs_one]
             rw [one_div]
             rw [← Finset.prod_inv_distrib]
-            apply Finset.prod_le_prod
+            apply Finset.prod_le_prod₀
             · intro h _
               positivity
             · intro h _
@@ -377,7 +377,7 @@ theorem abs_maynardCoefficient_le_log_envelope
           rw [Finset.sum_prod_piFinset (Finset.Icc 1 R)
             (fun _ n => ((n.divisors.card : ℝ) / n))]
         _ ≤ ∏ h : H, L ^ 2 := by
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro h _
             apply Finset.sum_nonneg
             intro n _

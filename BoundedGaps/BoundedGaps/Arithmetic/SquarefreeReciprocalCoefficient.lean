@@ -72,7 +72,7 @@ theorem squarefree_le_totient_mul_card_divisors
     n = ∏ p ∈ n.primeFactors, p :=
       (Nat.prod_primeFactors_of_squarefree hn).symm
     _ ≤ ∏ p ∈ n.primeFactors, ((p - 1) * 2) := by
-      refine Finset.prod_le_prod (fun p hp => Nat.zero_le _) ?_
+      refine Finset.prod_le_prod₀ (fun p hp => Nat.zero_le _) ?_
       intro p hp
       have hp2 := (Nat.prime_of_mem_primeFactors hp).two_le
       omega

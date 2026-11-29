@@ -74,7 +74,7 @@ theorem maynardS2OuterWeightAF_le_one (W n : ℕ) :
     norm_num
   · rw [maynardS2OuterWeightAF,
       ArithmeticFunction.prodPrimeFactors_apply hn]
-    apply Finset.prod_le_one
+    apply Finset.prod_le_one₀
     · intro p hp
       split_ifs
       · exact le_rfl

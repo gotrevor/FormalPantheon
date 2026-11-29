@@ -72,7 +72,8 @@ theorem vaughanPrimitiveMeanPolynomial_div_sq_intervalIntegrable
       (fun t ↦ vaughanPrimitiveMeanEquationOneOnePolynomial x t / t ^ 2)
       volume Q1 Q := by
   apply ContinuousOn.intervalIntegrable
-  apply ContinuousOn.div
+  refine ContinuousOn.div (f := fun t ↦ vaughanPrimitiveMeanEquationOneOnePolynomial x t)
+    (g := fun t : ℝ ↦ t ^ 2) ?_ ?_ ?_
   · unfold vaughanPrimitiveMeanEquationOneOnePolynomial
     fun_prop
   · fun_prop

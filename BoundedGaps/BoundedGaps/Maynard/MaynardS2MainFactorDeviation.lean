@@ -102,7 +102,7 @@ theorem maynardS2ScalarArithmeticFactor_mem_Icc
     intro p hpMem
     have hp := Nat.prime_of_mem_primeFactors hpMem
     exact sub_nonneg.mpr (hweight p hp)
-  · apply Finset.prod_le_one
+  · apply Finset.prod_le_one₀
     · intro p hpMem
       have hp := Nat.prime_of_mem_primeFactors hpMem
       exact sub_nonneg.mpr (hweight p hp)

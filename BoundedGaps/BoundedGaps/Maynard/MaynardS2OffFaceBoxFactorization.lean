@@ -112,7 +112,7 @@ theorem maynardS2GProduct_mul_offFaceCoordinateBoxMass_le_coordinateProduct
   classical
   rw [maynardS2OffFaceCoordinateBoxMass_eq_product hjm]
   rw [← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro h hh
     split_ifs <;>
       simp only [preSievedCoordinateInvTotientMass,

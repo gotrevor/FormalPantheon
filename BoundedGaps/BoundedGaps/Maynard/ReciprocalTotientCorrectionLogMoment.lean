@@ -130,7 +130,7 @@ private theorem correction_local_quarter_product_le (W N : ℕ) :
   calc
     (∏ p ∈ N.primesBelow, ∑' i : ℕ, correctionQuarterTerm W (p ^ i)) ≤
         ∏ p ∈ N.primesBelow, (1 + 4 / (p : ℝ) ^ (3 / 2 : ℝ)) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro p hp
         exact tsum_nonneg fun i => by
           unfold correctionQuarterTerm

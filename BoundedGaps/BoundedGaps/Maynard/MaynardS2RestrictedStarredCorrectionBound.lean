@@ -146,7 +146,7 @@ theorem restrictedS2CommonReciprocalGMass_le
         (1 : ℝ) / (maynardS2G n : ℝ)) ≤
         ∏ h : H, if h = m then 1 else
           maynardS2ReciprocalGSquarefreeMean W R := by
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro h hh
       positivity
     · intro h hh

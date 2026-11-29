@@ -196,7 +196,7 @@ theorem radiusMonomial_norm_le_one (k : ℕ) (a : Fin k → ℕ) (b : ℕ)
   have hprod : ∏ i, ‖t i‖ ^ a i ≤ 1 := by
     calc
       ∏ i, ‖t i‖ ^ a i ≤ ∏ _i : Fin k, (1 : ℝ) := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i hi
           positivity
         · intro i hi

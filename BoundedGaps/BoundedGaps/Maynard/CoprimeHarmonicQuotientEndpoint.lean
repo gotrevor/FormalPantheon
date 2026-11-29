@@ -52,7 +52,7 @@ theorem abs_log_natDiv_sub_log_div_le_log_two
   have hlogUpper : Real.log ((Q : ℝ) / p) ≤
       Real.log (q : ℕ) + Real.log 2 := by
     have hmono := Real.strictMonoOn_log.monotoneOn hratioPos
-      (mul_pos (by norm_num) hqPos) htwo
+      (show 2 * (q : ℝ) ∈ Set.Ioi 0 from mul_pos (by norm_num : (0 : ℝ) < 2) hqPos) htwo
     rw [Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) hqPos.ne'] at hmono
     linarith
   rw [abs_of_nonpos (sub_nonpos.mpr hlogLower)]
